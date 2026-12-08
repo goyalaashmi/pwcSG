@@ -168,6 +168,13 @@ async function card(s, x, y, w, h, o) {
   s.addText(runs, { x: tx, y: ty, w: tw, h: y + h - ty - 0.12, valign: "top", margin: 0, isTextBox: true });
   if (o.verify) verify(s, x + w - 1.0, y + h - 0.34, o.verify);
 }
+const DISCLAIMER = "Illustrative only. This reply was drafted by the AI agent from synthetic sample data created for the demo. No tax analysis or audit was performed, and the content is for reference only. In live use, every reply is formed from a thorough analysis of the client’s records and is completed, reviewed and approved by the stakeholders at every stage (preparer, engagement leader and client) before it is submitted to IRAS.";
+async function disclaimer(s, x, y, w, h) {
+  s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: AMBER, transparency: 82 }, line: { color: AMBER, width: 1 }, objectName: "Disclaimer" });
+  s.addImage({ data: await icon("LuInfo", "8A6A00"), x: x + 0.14, y: y + 0.14, w: 0.26, h: 0.26, altText: "Disclaimer" });
+  s.addText([{ text: "Sample data disclaimer  ", options: { bold: true, color: INK } }, { text: DISCLAIMER, options: { color: GREY } }],
+    { x: x + 0.52, y: y + 0.06, w: w - 0.64, h: h - 0.12, fontSize: 10.5, margin: 0, valign: "middle", isTextBox: true });
+}
 function pill(s, text, x, y, w, fill, color = WHITE, fs = 10, h = 0.28) {
   s.addText(text, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.12, x, y, w, h, fill: { color: fill }, line: { color: fill },
     color, fontSize: fs, bold: true, align: "center", valign: "middle", margin: 0, isTextBox: true });
@@ -705,7 +712,8 @@ async function build() {
         { x: 9.45, y: 2.12 + i * 0.72, w: 3.3, h: 0.66, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true });
     });
     verify(s, 9.45, 5.8, "Client-access hardening (OTP, link expiry, client portal with SSO/Singpass, e-signature, PwC sender domain) is proposed; demo shows private no-login link with old-link invalidation on revision.", "TO VERIFY · hardening");
-    s.addText("A changed reply always gets a new link, and the earlier link stops accepting a decision (shown in Scenario B).", { x: MX, y: 5.3, w: 8.55, h: 0.5, fontSize: 11.5, italic: true, color: DEEP, margin: 0, isTextBox: true });
+    await disclaimer(s, MX, 5.72, 8.55, 1.08);
+    s.addText("A changed reply always gets a new link, and the earlier link stops accepting a decision (shown in Scenario B).", { x: MX, y: 5.15, w: 8.55, h: 0.45, fontSize: 11.5, italic: true, color: DEEP, margin: 0, isTextBox: true });
   }
 
   // Change-request loop (Scenario B)
@@ -721,13 +729,14 @@ async function build() {
       ["Both rounds kept", "①  Version 1: changes requested, with the comment  ②  Version 2: approved by the client"],
     ];
     cap.forEach((c, i) => s.addText([{ text: c[0], options: { bold: true, color: INK, fontSize: 13, breakLine: true } }, { text: c[1], options: { color: GREY, fontSize: 11.5 } }],
-      { x: MX + i * 4.1, y: 4.15, w, h: 1.1, margin: 0, valign: "top", isTextBox: true }));
+      { x: MX + i * 4.1, y: 4.15, w, h: 0.95, margin: 0, valign: "top", isTextBox: true }));
+    await disclaimer(s, MX, 5.92, CW, 0.88);
     // mini flow
     const fl = ["Client comments", "Back to Draft", "Preparer corrects", "EL signs again", "New link; old link void", "Client approves v2"];
     fl.forEach((t, i) => {
       const x = MX + i * 2.05;
-      pill(s, t, x, 5.55, 1.85, i === 5 ? GREEN : (i === 0 ? RED : INK), WHITE, 10.5, 0.42);
-      if (i < fl.length - 1) arrow(s, x + 1.86, 5.76, x + 2.04, 5.76, HEX.ink, 1.25);
+      pill(s, t, x, 5.25, 1.85, i === 5 ? GREEN : (i === 0 ? RED : INK), WHITE, 10.5, 0.42);
+      if (i < fl.length - 1) arrow(s, x + 1.86, 5.46, x + 2.04, 5.46, HEX.ink, 1.25);
     });
   }
 
