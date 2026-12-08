@@ -95,7 +95,7 @@ const INTERNAL = process.env.INTERNAL === "1";
 // evidence levels: D = shown in the demo videos; P = platform capability, configured in discovery; X = proposed approach, confirmed in discovery
 const LEVELS = {
   D: { t: "DEMONSTRATED", fill: HEX.green, color: HEX.white, long: "Demonstrated", desc: "Shown working in the recorded demos" },
-  P: { t: "PLATFORM CAPABILITY", fill: HEX.blue, color: HEX.white, long: "Platform capability", desc: "Part of Lira Unity (visible in the demo or stated by AIVeda); configured for PwC in discovery" },
+  P: { t: "PLATFORM CAPABILITY", fill: HEX.blue, color: HEX.white, long: "Platform capability", desc: "Part of Lira Unity (visible in the demo or in the product documentation); configured for PwC in discovery" },
   X: { t: "PROPOSED APPROACH", fill: HEX.amber, color: HEX.ink, long: "Proposed approach", desc: "Our recommended design for PwC; confirmed in discovery as configuration, a small build or out of scope" },
 };
 function lvW(k) { return 0.32 + LEVELS[k].t.length * 0.072; }
@@ -244,7 +244,7 @@ async function build() {
     s.addText("Agentic tax workflow automation, with people in control", { x: MX, y: 2.5, w: 7.6, h: 1.9, fontFace: "Arial", fontSize: 38, bold: true, color: WHITE, margin: 0, valign: "top", isTextBox: true });
     s.addText("A co-pilot platform on Lira Unity: AI agents prepare the work, your teams review and decide, and clients approve before anything is filed.", { x: MX, y: 4.5, w: 7.3, h: 0.9, fontSize: 16, color: "BFC6D4", margin: 0, valign: "top", isTextBox: true });
     s.addText([
-      { text: "Functional solution and commercial framework", options: { bold: true, color: WHITE, breakLine: true } },
+      { text: "Functional, technical and commercial proposal", options: { bold: true, color: WHITE, breakLine: true } },
       { text: "December 2026  ·  Draft for discussion", options: { color: "8A93A6" } },
     ], { x: MX, y: 5.85, w: 7, h: 0.7, fontSize: 12, margin: 0, isTextBox: true });
   }
@@ -257,7 +257,7 @@ async function build() {
       ["01", "Context and problem statement", "Why tax correspondence needs a co-pilot, not another tool"],
       ["02", "Solution overview", "Lira Unity, the co-pilot model, the end-to-end flow and data flow"],
       ["03", "Functional solution", "Roles, workflow, approvals, agents, guardrails, client sign-off, chat, connectors and migration"],
-      ["04", "Technical solution", "Architecture, security, integration, hosting and sizing (to follow)"],
+      ["04", "Technical solution", "Architecture, sizing, AI model hosting, security, DR and operations"],
       ["05", "Delivery approach", "Discovery, implementation plan, RACI, support model and risks"],
       ["06", "Commercial framework", "Two models, PwC-hosted and SaaS, with inclusions and exclusions"],
       ["07", "Next steps", "Decision and mobilisation"],
@@ -392,7 +392,7 @@ async function build() {
 
   // ======================= 02 SOLUTION OVERVIEW =======================
   section("02 Solution overview");
-  divider("02", "Solution overview", "Lira Unity is AIVeda’s agentic workflow platform: workflows, agents, rules and connectors are configured, not coded.");
+  divider("02", "Solution overview", "Lira Unity is the agentic workflow platform Appinventiv delivers for PwC: workflows, agents, rules and connectors are configured, not coded.");
 
   {
     const s = content("02  Solution overview", "Lira Unity brings workflow, agents, data and governance together in one configurable platform", "Low-code, configurable platform", "P");
@@ -814,7 +814,7 @@ async function build() {
       ["LuDatabase", "3  Exact where it must be", "Lookups, counts and reports are exact queries. AI is used only in steps labelled “Ask AI”.", ["D"]],
       ["LuUserCheck", "4  Mandatory human gates", "The preparer completes, the engagement leader signs off and the client approves. None of these can be bypassed by an agent.", ["D"]],
       ["LuFileCheck", "5  Completeness check", "Before sign-off, a check agent compares the draft with every IRAS question and flags unanswered points, missing attachments and figures that differ from the source.", ["P", "Completeness check agent: built in Agent Studio for PwC; not shown in the demo."]],
-      ["LuHistory", "6  Traceable and reviewable", "Every agent run, prompt version and output is logged. Quality and Risk can sample-review AI drafts against the final replies.", ["P", "Prompt/model version logging per run and QA sampling (AIVeda governance page lists prompt and response monitoring and model version control)."]],
+      ["LuHistory", "6  Traceable and reviewable", "Every agent run, prompt version and output is logged. Quality and Risk can sample-review AI drafts against the final replies.", ["P", "Prompt/model version logging per run and QA sampling (technical architecture: prompts and responses logged with user and agent, kept 90 days)."]],
     ];
     for (let i = 0; i < ctrls.length; i++) {
       const c = i % 3, r = Math.floor(i / 3);
@@ -995,8 +995,8 @@ async function build() {
       ["LuBuilding2", "Department walls", "Users, agents, workflows and records are scoped to departments", ["D"]],
       ["LuUsers", "Engagement walls", "Only the client’s engagement team, and approved reviewers, can open its letters", ["P", "Engagement-level visibility (team-only access to a client's letters) to be configured and confirmed in discovery."]],
       ["LuLock", "Restricted clients and insider lists", "Named clients or matters can be walled off, even within a department. Access requests are logged and approved.", ["X", "Restricted-client/insider list walls inside a department are proposed; confirm platform support."]],
-      ["LuBrainCircuit", "Access-aware AI", "Search, chat and agents retrieve only documents the requester is entitled to see. Retrieval is logged with permission provenance.", ["P", "Access-aware retrieval is listed on AIVeda’s governance page; confirm it applies to Lira Unity chat and agents."]],
-      ["LuServer", "Private model", "The Lira LLM runs privately (on-prem, VPC or hybrid). Client data is not used to train shared models.", ["P", "Deployment region and no-training commitment to be confirmed in the technical section."]],
+      ["LuBrainCircuit", "Access-aware AI", "Search, chat and agents retrieve only documents the requester is entitled to see. Retrieval is logged with permission provenance.", ["P", "Retrieval within permissions uses PostgreSQL row-level security (technical architecture); confirm per-engagement filtering in discovery."]],
+      ["LuServer", "Private model", "The Lira LLM runs privately (on-prem, VPC or hybrid). Client data is not used to train shared models.", ["P", "Private model in PwC’s network per the technical architecture; confirm the no-training statement wording."]],
     ];
     for (let i = 0; i < rings.length; i++) {
       const y = 1.72 + i * 0.98;
@@ -1207,24 +1207,254 @@ async function build() {
     table(s, rows, MX, 1.68, CW, [3.7, 6.2, 2.23], { fs: 10, rowH: 0.31 });
   }
 
-  // ======================= 04 TECHNICAL (placeholder) =======================
+  // ======================= 04 TECHNICAL =======================
   section("04 Technical solution");
-  divider("04", "Technical solution", "To follow: content will be added once the technical inputs are received from the platform team.");
+  divider("04", "Technical solution", "A private deployment for 600 users: no prompt, document or answer leaves PwC’s network, and a warm-standby site recovers the service within 4 hours.");
+  const SRC = (t) => ({ text: t, options: { color: t === "Built in" ? GREEN : BLUE, bold: true } });
+  const zone = (x, y, w, h, label, note0) => {
+    s0.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: TINT }, line: { color: HEX.line, width: 0.75 } });
+    s0.addText([{ text: label, options: { bold: true, color: INK } }, { text: note0 ? "   " + note0 : "", options: { color: HEX.mute } }], { x: x + 0.12, y: y + 0.04, w: w - 0.24, h: 0.24, fontSize: 9.5, margin: 0, isTextBox: true });
+  };
+  const comp = (x, y, w, h, t, sub, hl) => s0.addText([{ text: t, options: { bold: true, color: hl ? WHITE : INK, breakLine: true } }, { text: sub, options: { color: hl ? "DCE6FF" : GREY } }],
+    { shape: pres.shapes.RECTANGLE, x, y, w, h, fill: { color: hl ? BLUE : WHITE }, line: { color: hl ? BLUE : HEX.line, width: 0.75 }, fontSize: 9.5, margin: 5, valign: "middle", isTextBox: true });
+  let s0;
+
+  // Architecture
   {
-    const s = content("04  Technical solution", "Technical section: scope of content to be added");
-    const topics = [
-      ["LuLayers", "High-level architecture", "Components, services (microservices or modular monolith), data stores, scaling"],
-      ["LuShieldCheck", "Security and compliance", "Standards and certifications, encryption, key management, SSO/MFA, VAPT, PDPA and MAS alignment"],
-      ["LuBrainCircuit", "Lira LLM and AI guardrails", "Model, hosting region, private deployment, evaluation, prompt and response monitoring"],
-      ["LuNetwork", "Agent orchestration", "How agents call each other, tool permissions, guardrails, failure handling"],
-      ["LuPlug", "Integration architecture", "Connectors, APIs, databases, MCP, upstream and downstream data flows"],
-      ["LuCloud", "Hosting and operations", "PwC-hosted and SaaS topologies, environments, DR/BCP, monitoring, SLAs"],
+    const s = content("04  Technical  ·  Architecture", "Four network zones: users reach only the edge, and prompts and data never leave PwC’s network", "High-level architecture");
+    s0 = s;
+    const X = MX, Wd = 8.3;
+    comp(X, 1.68, 3.9, 0.5, "600 PwC users", "Browser, Teams, email, voice");
+    comp(X + 4.4, 1.68, 3.9, 0.5, "PwC identity provider", "SSO through OIDC or SAML, with MFA");
+    arrow(s, X + 3.92, 1.93, X + 4.38, 1.93, HEX.grey, 1);
+    arrow(s, X + 1.95, 2.2, X + 1.95, 2.36, HEX.grey, 1.25);
+    zone(X, 2.38, Wd, 0.72, "Edge (DMZ)", "HTTPS 443 only");
+    comp(X + 1.6, 2.65, 5.1, 0.38, "Load balancers and web application firewall", "TLS 1.3 termination, OWASP rules, health checks");
+    zone(X, 3.2, Wd, 1.32, "Application zone", "2 application and 2 worker servers");
+    const ap = [["Web app", "Next.js"], ["API", "Fastify; agents use it too"], ["Voice gateway", "Calls"], ["Workflow engine", "Stages and rules"], ["Worker", "Agents and scheduled jobs"], ["OCR", "Scans to text"]];
+    ap.forEach((c, i) => comp(X + 0.15 + (i % 3) * 2.72, 3.48 + Math.floor(i / 3) * 0.5, 2.55, 0.44, c[0], c[1]));
+    zone(X, 4.62, Wd, 0.82, "Data zone", "no internet access");
+    [["PostgreSQL 16", "3 nodes; row-level security; vectors"], ["Redis 7", "Queues and cache; 3 nodes"], ["Object storage", "Documents and exports; 4 nodes"]].forEach((c, i) => comp(X + 0.15 + i * 2.72, 4.9, 2.55, 0.48, c[0], c[1]));
+    zone(X, 5.54, Wd, 0.82, "AI zone", "no internet access");
+    comp(X + 0.15, 5.82, 4.0, 0.48, "AI model, about 50B parameters", "4 replicas on 2 servers, each 4 × H100 80 GB", true);
+    comp(X + 4.3, 5.82, 3.85, 0.48, "AI services", "Embeddings, reranker, speech · 2 × L40S");
+    s.addText("DR site, at least 100 km away: database replica, storage copies, AI model at half capacity  ·  RTO 4 h  ·  RPO 15 min", { shape: pres.shapes.RECTANGLE, x: X, y: 6.44, w: Wd, h: 0.36, fill: { color: WHITE }, line: { color: HEX.mute, width: 0.75, dashType: "dash" }, fontSize: 9.5, color: GREY, margin: 5, valign: "middle", isTextBox: true });
+    s.addShape(pres.shapes.RECTANGLE, { x: 9.15, y: 1.68, w: 3.58, h: 5.12, fill: { color: INK }, line: { color: INK } });
+    const pts = [
+      "Users sign in through PwC’s identity provider and reach only the load balancers.",
+      "The database and the AI model can be reached only from the application zone; the data and AI zones have no internet access.",
+      "Agents call the same API as people, so they pass the same permission and audit checks.",
+      "Every tier has at least two members: losing one server does not stop the service.",
+      "The same architecture runs in PwC’s data centre (Model A) or in a dedicated Singapore environment (Model B).",
     ];
-    for (let i = 0; i < topics.length; i++) {
+    s.addText([{ text: "Design points", options: { bold: true, fontSize: 14, color: WHITE, breakLine: true } }].concat(pts.map((t, j) => ({ text: t, options: { bullet: { indent: 12 }, breakLine: j < pts.length - 1, paraSpaceBefore: 7 } }))),
+      { x: 9.38, y: 1.85, w: 3.15, h: 4.85, fontSize: 11, color: "DCE6FF", margin: 0, valign: "top", isTextBox: true });
+  }
+
+  // Sizing assumptions
+  {
+    const s = content("04  Technical  ·  Sizing", "Sized for 600 named users and 250 at peak, as a starting point confirmed by a load test before go-live", "Sizing for 600 users");
+    const rows = [
+      ["Item", "Assumption"],
+      ["Named users", "600"],
+      ["Peak concurrent users", "250 (about 40% of named users)"],
+      ["Peak AI requests in flight", "60 (chat, drafting and agent runs together)"],
+      ["AI output at peak", "About 2,500 tokens a second"],
+      ["Data in year 1", "1 TB database, 5 TB documents"],
+      ["Hosting", "PwC data centre or private cloud"],
+      ["Recovery point objective (RPO)", "15 minutes"],
+      ["Recovery time objective (RTO)", "4 hours for full service; AI model at reduced capacity"],
+      ["Availability target", "99.9% a month at the primary site"],
+    ];
+    table(s, rows, MX, 1.72, 6.6, [2.8, 3.8], { fs: 11, rowH: 0.43 });
+    s.addText("Peak figures assume about one request every 2 minutes per active user, averaging 600 output tokens, plus background agent work of the same size.", { x: MX, y: 6.15, w: 6.6, h: 0.5, fontSize: 10, italic: true, color: HEX.mute, margin: 0, isTextBox: true });
+    const why = [
+      ["LuServer", "Application and worker servers", "2 × 16 vCPU leaves each server able to carry all 250 concurrent users alone. OCR and the workflow engine, the heaviest CPU users, sit on the worker servers, apart from the user-facing tier."],
+      ["LuDatabase", "Database", "128 GB of RAM keeps the working set of a 1 TB database and its vector indexes in memory. A synchronous standby gives zero data loss within the site."],
+      ["LuCpu", "AI model servers", "4 replicas cover a peak need of about 2, so losing a whole GPU server halves capacity without stopping the service."],
+    ];
+    for (let i = 0; i < why.length; i++) await card(s, 7.45, 1.72 + i * 1.6, 5.28, 1.48, { icon: why[i][0], iconInline: true, title: why[i][1], body: why[i][2], fs: 10.5, tfs: 12.5 });
+  }
+
+  // Server sizing
+  {
+    const s = content("04  Technical  ·  Servers", "The primary site runs on 22 machines, including 3 GPU servers; no tier depends on a single server", "Servers and GPUs");
+    const rows = [
+      ["Tier", "Count", "vCPU", "RAM", "Storage", "Runs"],
+      ["Load balancer and WAF", "2 (active/standby)", "4", "8 GB", "100 GB", "TLS termination, web application firewall, routing"],
+      ["Application server", "2", "16", "64 GB", "200 GB SSD", "Web (Next.js), API (Fastify), voice gateway"],
+      ["Worker server", "2", "16", "64 GB", "200 GB SSD", "Agent and job worker, workflow engine, OCR"],
+      ["Database server", "3 (Patroni: primary, sync standby, async replica)", "16", "128 GB", "2 TB NVMe, RAID 10", "PostgreSQL 16 with pgvector"],
+      ["Cache and queue", "3", "4", "16 GB", "100 GB SSD", "Redis 7 with Sentinel"],
+      ["Object storage", "4 nodes, or an existing S3-compatible store", "8", "32 GB", "4 × 4 TB each, erasure coded", "Documents, exports, model files"],
+      [{ text: "AI model server", options: { bold: true, color: DEEP } }, "2", "64 cores", "1 TB", "2 × 3.84 TB NVMe", "4 × NVIDIA H100 80 GB each"],
+      ["AI services server", "1", "32 cores", "256 GB", "2 TB NVMe", "2 × NVIDIA L40S 48 GB: embeddings, reranker, speech"],
+      ["Management", "3 VMs", "8", "32 GB", "500 GB", "Bastion, monitoring and logs, CI runner, image registry"],
+    ];
+    table(s, rows, MX, 1.72, CW, [2.1, 2.6, 0.9, 0.85, 1.9, 3.78], { fs: 10.5, rowH: 0.46 });
+    s.addText("15 virtual machines, 4 object storage nodes, 2 GPU servers for the AI model and 1 GPU server for supporting AI services. DR, UAT and development are listed in the bill of materials.", { x: MX, y: 6.45, w: CW, h: 0.4, fontSize: 10.5, italic: true, color: HEX.mute, margin: 0, isTextBox: true });
+  }
+
+  // AI model hosting
+  {
+    const s = content("04  Technical  ·  AI model", "The AI model runs privately on PwC’s hardware: four replicas on H100 GPUs, behind an internal gateway", "LLM hosting and GPUs");
+    const rows = [
+      ["Setting", "Choice", "Reason"],
+      ["Model", "Lira LLM (about 50B parameters, fine-tuned) or an open-source model on the same hardware", "Private; weights held only on PwC hardware"],
+      ["Precision", "FP8 weights and KV cache", "About 50 GB of weights instead of 100 GB, little quality loss"],
+      ["GPUs per replica", "2 × H100 80 GB, tensor parallel", "160 GB: 50 GB weights leaves about 100 GB for KV cache"],
+      ["Replicas", "4 (2 per server)", "Peak need is about 2; the rest covers a lost server and growth"],
+      ["Serving engine", "TensorRT, OpenAI-compatible API", "Lira Unity connects to it without code changes"],
+      ["Context length", "32,000 tokens", "Long documents and agent histories"],
+      ["Concurrency", "16–24 streams per replica at 25–40 tokens a second", "Estimate; confirmed by the load test"],
+      ["Routing", "Least-busy routing through an internal gateway", "Spreads load; drains a replica for upgrades"],
+    ];
+    table(s, rows, MX, 1.72, 8.2, [1.55, 3.55, 3.1], { fs: 10, rowH: 0.47 });
+    const side = [
+      ["Supporting models", "Embeddings and reranker for document search, on a separate L40S server. Vectors sit in PostgreSQL, so row-level security filters search results by department."],
+      ["Lower-cost start", "4 × L40S 48 GB per replica also fits the model at about half the throughput; it needs about twice the GPUs for the same peak."],
+      ["Model supply chain", "Model files arrive with a SHA-256 checksum and signature, are checked before loading and stored read-only. A new version is tested in UAT, then rolled out one replica at a time."],
+    ];
+    side.forEach((t, i) => s.addText([{ text: t[0], options: { bold: true, color: INK, breakLine: true } }, { text: t[1], options: { color: GREY } }],
+      { shape: pres.shapes.RECTANGLE, x: 9.0, y: 1.72 + i * 1.6, w: 3.73, h: 1.48, fill: { color: TINT }, line: { color: TINT }, fontSize: 10.5, margin: 8, valign: "top", isTextBox: true }));
+    s.addText("The choice of model (Lira LLM or an open-source model) does not change the set-up effort or our price.", { x: MX, y: 6.35, w: 8.2, h: 0.4, fontSize: 11, bold: true, color: DEEP, margin: 0, isTextBox: true });
+  }
+
+  // Network and deployment
+  {
+    const s = content("04  Technical  ·  Network and deployment", "Five network zones with deny-by-default firewalls; services ship as signed containers through UAT to production", "Network, deployment and environments");
+    const rows = [
+      ["Zone", "Contains", "Accepts traffic from", "Internet egress"],
+      ["Edge (DMZ)", "Load balancers, WAF", "Users on 443 (HTTPS)", "None"],
+      ["Application", "Application and worker servers", "Edge on 3000 and 4000; voice carrier on 8090", "Only named providers via an egress proxy, if used"],
+      ["Data", "PostgreSQL, Redis, object storage", "Application zone on 5432, 6379, 9000", "None"],
+      ["AI", "AI model and AI services servers", "Application zone on 8000 and AI service ports", "None"],
+      ["Management", "Bastion, monitoring, CI runner, registry", "Administrators through VPN with MFA", "Package and patch mirrors only"],
+    ];
+    table(s, rows, MX, 1.72, 7.6, [1.3, 2.25, 2.25, 1.8], { fs: 10, rowH: 0.5 });
+    s.addText([
+      { text: "Deployment", options: { bold: true, fontSize: 13, color: INK, breakLine: true } },
+      { text: "Each service is a container image, built and scanned in CI, signed and pushed to the private registry", options: { bullet: { indent: 12 }, breakLine: true, paraSpaceBefore: 5 } },
+      { text: "Docker Compose per server, or PwC’s Kubernetes platform if it already runs one", options: { bullet: { indent: 12 }, breakLine: true, paraSpaceBefore: 4 } },
+      { text: "Releases tag images and the database schema version; a rollback script returns to the previous version after a backup", options: { bullet: { indent: 12 }, breakLine: true, paraSpaceBefore: 4 } },
+      { text: "Database migrations are plain SQL, each with a tested rollback", options: { bullet: { indent: 12 }, paraSpaceBefore: 4 } },
+    ], { x: 8.5, y: 1.72, w: 4.23, h: 3.1, fontSize: 11, color: GREY, margin: 0, valign: "top", isTextBox: true });
+    const env = [["Production", "Live service, 600 users"], ["DR", "Warm standby at a second site"], ["UAT", "Acceptance, model upgrades, load tests"], ["Development", "Build and test; no production data"]];
+    env.forEach((e, i) => s.addText([{ text: e[0], options: { bold: true, color: INK, breakLine: true } }, { text: e[1], options: { color: GREY } }],
+      { shape: pres.shapes.RECTANGLE, x: MX + i * 3.07, y: 5.15, w: 2.92, h: 0.8, fill: { color: TINT }, line: { color: TINT }, fontSize: 10.5, margin: 7, valign: "middle", isTextBox: true }));
+    s.addText("Inside the application zone, the workflow engine and OCR accept calls only from the API and worker. All traffic between zones passes a firewall with deny-by-default rules.", { x: MX, y: 6.15, w: CW, h: 0.45, fontSize: 10.5, italic: true, color: HEX.mute, margin: 0, isTextBox: true });
+  }
+
+  // Security: identity and data
+  {
+    const s = content("04  Technical  ·  Security", "Security works in layers: identity and roles in the application, encryption and segmentation in the infrastructure", "Security standards");
+    const rows = [
+      ["Control", "How it works", "Source"],
+      ["Single sign-on", "OIDC with PKCE, or SAML with signed assertions; Entra ID, Okta or ADFS", SRC("Built in")],
+      ["Multi-factor authentication", "Through the identity provider; TOTP can be required for local admins", SRC("Built in")],
+      ["Sessions and sign-in", "12-hour limit, idle timeout, optional IP allowlist; 5 failed sign-ins pause the account", SRC("Built in")],
+      ["Roles and data separation", "Roles scoped to departments; PostgreSQL row-level security on every table", SRC("Built in")],
+      ["Joiners and leavers", "Disabling a user ends their sessions at once", SRC("Built in")],
+      ["Administrator access", "VPN with MFA, then a bastion host; sessions recorded", SRC("Deployment")],
+      ["Encryption in transit", "TLS 1.2/1.3 at the load balancer; TLS between zones", SRC("Deployment")],
+      ["Encryption at rest", "Encrypted disks on all servers; object storage encrypted per bucket", SRC("Deployment")],
+      ["Stored credentials and keys", "Secrets encrypted with AES-256-GCM; master key in HashiCorp Vault or an HSM", SRC("Built in")],
+      ["Sensitive fields", "Tagged by sensitivity; masked in logs, events and webhooks", SRC("Built in")],
+      ["Data residency", "All data, prompts, vectors and model weights stay in PwC’s two sites", SRC("Deployment")],
+    ];
+    table(s, rows, MX, 1.72, CW, [2.9, 7.83, 1.4], { fs: 10, rowH: 0.38 });
+    s.addText("Built in: already part of Lira Unity.   Deployment: set up as part of this project.", { x: MX, y: 6.42, w: CW, h: 0.3, fontSize: 10.5, color: GREY, margin: 0, isTextBox: true });
+  }
+
+  // Security: AI, application, audit, compliance
+  {
+    const s = content("04  Technical  ·  AI security and compliance", "The AI is fenced in: private, permission-aware, approval-gated and logged; controls map to SOC 2, ISO 27001 and PDPA", "Guardrails, security and compliance");
+    const ai = [
+      ["LuLock", "Private model", "No prompt, document or answer leaves the network. The AI zone has no internet access."],
+      ["LuSearchCheck", "Retrieval within permissions", "Document search runs through row-level security, so answers draw only on records the user may see."],
+      ["LuUserCheck", "Approval before action", "Actions marked “requires approval” wait for a person. Agents have stated limits on what they may read, write and send."],
+      ["LuShieldAlert", "Prompt-injection defences", "Text from documents and emails is treated as data, not instructions. Tool calls are checked against the agent’s allowed actions."],
+      ["LuHistory", "Logging", "Prompts and responses are logged with the user and agent, kept 90 days by default, with sensitive fields masked."],
+      ["LuFileCheck", "Append-only audit", "Sign-ins, role changes, approvals, exports and deletions; a database trigger refuses edits. Forwarded to PwC’s SIEM."],
+    ];
+    for (let i = 0; i < ai.length; i++) {
       const c = i % 3, r = Math.floor(i / 3);
-      await card(s, MX + c * 4.1, 1.75 + r * 2.35, 3.93, 2.15, { icon: topics[i][0], title: topics[i][1], body: topics[i][2], fs: 12 });
+      await card(s, MX + c * 2.75, 1.72 + r * 2.05, 2.62, 1.92, { icon: ai[i][0], iconInline: true, title: ai[i][1], body: ai[i][2], fs: 10, tfs: 12 });
     }
-    s.addText("PLACEHOLDER: this section will be completed when the technical information is received.", { x: MX, y: 6.55, w: CW, h: 0.3, fontSize: 11, bold: true, color: RED, margin: 0, isTextBox: true });
+    s.addShape(pres.shapes.RECTANGLE, { x: 8.95, y: 1.72, w: 3.78, h: 3.97, fill: { color: INK }, line: { color: INK } });
+    s.addText([
+      { text: "Compliance", options: { bold: true, fontSize: 14, color: WHITE, breakLine: true } },
+      { text: "Built-in controls are mapped to SOC 2 (Security, Availability, Confidentiality).", options: { bullet: { indent: 12 }, breakLine: true, paraSpaceBefore: 7 } },
+      { text: "The deployment closes the remaining items: off-host backups, restore tests, TLS termination and on-call alerting.", options: { bullet: { indent: 12 }, breakLine: true, paraSpaceBefore: 4 } },
+      { text: "The same controls support ISO 27001 Annex A and Singapore’s PDPA.", options: { bullet: { indent: 12 }, breakLine: true, paraSpaceBefore: 4 } },
+      { text: "Platform: security headers, signed webhooks, WAF, CIS-hardened servers, scanned and signed images.", options: { bullet: { indent: 12 }, paraSpaceBefore: 4 } },
+    ], { x: 9.17, y: 1.88, w: 3.38, h: 3.7, fontSize: 11, color: "DCE6FF", margin: 0, valign: "top", isTextBox: true });
+    s.addText("Third-party VAPT and PwC’s own security review are run before go-live (see assumptions in section 06).", { x: MX, y: 6.0, w: CW, h: 0.4, fontSize: 10.5, italic: true, color: HEX.mute, margin: 0, isTextBox: true });
+  }
+
+  // Disaster recovery
+  {
+    const s = content("04  Technical  ·  Disaster recovery", "A warm-standby site at least 100 km away takes over within 4 hours, losing at most 15 minutes of data", "DR and business continuity");
+    const rows = [
+      ["Tier", "DR size", "State before a disaster", "How data gets there"],
+      ["Load balancer and WAF", "2", "Running; no traffic", "Configuration kept in Git"],
+      ["Application and worker", "1 + 1", "Same image versions; no traffic", "Images replicated from the registry"],
+      ["Database", "2", "Streaming replica, read-only", "Asynchronous replication, usually seconds behind"],
+      ["Redis", "1", "Running, empty", "Not replicated; jobs rebuilt from the database"],
+      ["Object storage", "4 nodes", "Receiving copies", "Bucket replication, within minutes"],
+      ["AI model", "1 server (2 replicas)", "Model loaded and warm", "Model files copied on each release"],
+      ["Backups", "Immutable copies at both sites", "—", "Nightly full plus continuous WAL; kept 35 days"],
+    ];
+    table(s, rows, MX, 1.72, 7.75, [1.85, 1.7, 1.95, 2.25], { fs: 10, rowH: 0.47 });
+    s.addText([
+      { text: "Failover runbook", options: { bold: true, fontSize: 13, color: INK, breakLine: true } },
+      ...["Incident lead declares the disaster and approves failover", "Stop writes at the primary if still reachable", "Promote the DR database; record the last replicated transaction", "Start the application in active mode against it", "Check health, including a test request to the AI model", "Switch DNS or the global load balancer", "Tell users what, if anything, needs re-entering"].map((t, j, arr) => ({ text: t, options: { bullet: { type: "number" }, breakLine: j < arr.length - 1, paraSpaceBefore: 3 } })),
+    ], { x: 8.65, y: 1.72, w: 4.08, h: 3.4, fontSize: 10.5, color: GREY, margin: 0, valign: "top", isTextBox: true });
+    s.addText([{ text: "Testing  ", options: { bold: true, color: INK } }, { text: "monthly restore into UAT · quarterly failover rehearsal · yearly live failover for 4 hours · rollback drill on every release", options: { color: GREY } }],
+      { shape: pres.shapes.RECTANGLE, x: 8.65, y: 5.25, w: 4.08, h: 0.95, fill: { color: TINT }, line: { color: TINT }, fontSize: 10.5, margin: 8, valign: "middle", isTextBox: true });
+    s.addText("The link between sites needs about 200 Mbit/s with latency under 50 ms. Failback follows the same steps in reverse, in a quiet period.", { x: MX, y: 6.35, w: CW, h: 0.4, fontSize: 10.5, italic: true, color: HEX.mute, margin: 0, isTextBox: true });
+  }
+
+  // Operations
+  {
+    const s = content("04  Technical  ·  Operations", "Monitored around the clock: an alert reaches the on-call engineer within 5 minutes of any tier failing", "Monitoring, backup and support");
+    const rows = [
+      ["Area", "Tooling", "What is watched or done"],
+      ["Metrics and alerts", "Prometheus, Grafana, Alertmanager", "Server health, API latency and errors, queue depth, replication lag, GPU use, AI tokens a second and time to first token"],
+      ["Logs", "Loki or PwC’s ELK stack, forwarded to the SIEM", "Structured logs from every service; audit log export"],
+      ["Health checks", "Load balancer probes every 10 s", "Takes a failed server out of rotation"],
+      ["Backups", "pgBackRest nightly full and continuous WAL; storage versioning", "Kept 35 days; copied to the DR site; write-once"],
+      ["Patching", "Monthly window; critical patches within 72 hours", "One server of each pair at a time, so the service stays up"],
+      ["Capacity", "Monthly review", "Add an AI model replica when GPU use stays over 70% at peak or time to first token passes 2 s"],
+      ["Load test", "Before go-live and after each major release", "Built-in load test plus an AI test at 60 concurrent requests"],
+    ];
+    table(s, rows, MX, 1.72, CW, [2.1, 4.2, 5.83], { fs: 10.5, rowH: 0.5 });
+    s.addText([{ text: "Support model  ", options: { bold: true, color: INK } }, { text: "PwC’s IT team runs the infrastructure in Model A (level 1). Appinventiv supports the application and the AI model (levels 2 and 3), with remote access through the bastion only when PwC grants it. In Model B, Appinventiv runs all levels.", options: { color: GREY } }],
+      { x: MX, y: 5.95, w: CW, h: 0.75, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true });
+  }
+
+  // Bill of materials and open decisions
+  {
+    const s = content("04  Technical  ·  Bill of materials", "Across both sites: 16 H100 GPUs, 4 L40S GPUs and about 25 virtual machines; GPUs are the main cost and longest lead time", "Infrastructure required");
+    const rows = [
+      ["Item", "Primary", "DR", "Total"],
+      ["GPU server, 4 × H100 80 GB, 1 TB RAM", "2", "1", "3 (12 H100)"],
+      ["GPU server, 2 × L40S 48 GB, 256 GB RAM", "1", "1", "2 (4 L40S)"],
+      ["Database server, 16 vCPU, 128 GB, 2 TB NVMe", "3", "2", "5"],
+      ["Application VM, 16 vCPU, 64 GB", "2", "1", "3"],
+      ["Worker VM, 16 vCPU, 64 GB", "2", "1", "3"],
+      ["Redis VM, 4 vCPU, 16 GB", "3", "1", "4"],
+      ["Load balancer and WAF", "2", "2", "4"],
+      ["Object storage node, 4 × 4 TB", "4", "4", "8"],
+      ["Management VM, 8 vCPU, 32 GB", "3", "1", "4"],
+      ["UAT and development", "3 VMs, 1 GPU server (4 × H100)", "—", "3 VMs, 1 GPU server"],
+    ];
+    table(s, rows, MX, 1.72, 7.6, [3.6, 1.6, 0.8, 1.6], { fs: 10.5, rowH: 0.42 });
+    s.addText("With the UAT GPU server, the total is 16 H100 GPUs. In Model B these are provided within the subscription.", { x: MX, y: 6.4, w: 7.6, h: 0.35, fontSize: 10.5, italic: true, color: HEX.mute, margin: 0, isTextBox: true });
+    const od = ["Hosting: PwC data centres, or a private cloud with GPUs in Singapore", "GPUs: H100 as sized, or L40S for a lower start at about half the AI throughput", "Orchestration: Docker Compose per server, or PwC’s Kubernetes", "Identity provider: Entra ID, Okta or ADFS", "Key management: existing HSM, or HashiCorp Vault", "DR site location; whether RTO 4 h and RPO 15 min meet PwC’s continuity policy", "Retention of AI prompts and responses: 90 days proposed", "Load-test results before GPUs are ordered"];
+    s.addShape(pres.shapes.RECTANGLE, { x: 8.5, y: 1.72, w: 4.23, h: 5.05, fill: { color: TINT }, line: { color: TINT } });
+    s.addText([{ text: "Decisions for PwC (in discovery)", options: { bold: true, fontSize: 13, color: INK, breakLine: true } }].concat(od.map((t, j) => ({ text: t, options: { bullet: { code: "2610" }, breakLine: j < od.length - 1, paraSpaceBefore: 5 } }))),
+      { x: 8.7, y: 1.88, w: 3.88, h: 4.8, fontSize: 10.5, color: INK, margin: 0, valign: "top", isTextBox: true });
   }
 
   // ======================= 05 DELIVERY APPROACH =======================
@@ -1311,46 +1541,50 @@ async function build() {
     const s = content("05  Delivery  ·  Responsibilities", "RACI: who is responsible for each part of the programme");
     const R = "R", A = "A", Cc = "C", I = "I";
     const rows = [
-      ["Activity", "PwC Tax", "PwC Risk", "PwC IT and Security", "Appinventiv", "AIVeda"],
-      ["Programme management and reporting", I, I, I, "A / R", Cc],
-      ["Discovery workshops and configuration spec", "A", Cc, Cc, "R", Cc],
-      ["Workflow, rules, roles and agent configuration", Cc, Cc, I, "A / R", Cc],
-      ["Tax content: reply templates, YA parameters, positions", "A / R", Cc, I, Cc, I],
-      ["Integrations: mailbox, DMS, SSO, Teams", I, I, "A", "R", Cc],
-      ["Hosting and infrastructure (Model A)", I, I, "A / R", Cc, Cc],
-      ["Hosting and infrastructure (Model B)", I, I, Cc, "A", "R"],
-      ["Platform and Lira LLM: releases and fixes", I, I, I, Cc, "A / R"],
-      ["Data migration: extracts and reconciliation sign-off", "A", Cc, "R", "R", Cc],
-      ["Security review and VAPT", I, Cc, "A", "R", "R"],
-      ["UAT and pilot", "A / R", Cc, Cc, "R", I],
-      ["Training and change management", "A", I, I, "R", I],
+      ["Activity", "PwC Tax", "PwC Risk", "PwC IT and Security", "Appinventiv"],
+      ["Programme management and reporting", I, I, I, "A / R"],
+      ["Discovery workshops and configuration spec", "A", Cc, Cc, "R"],
+      ["Workflow, rules, roles and agent configuration", Cc, Cc, I, "A / R"],
+      ["Tax content: reply templates, YA parameters, positions", "A / R", Cc, I, Cc],
+      ["Integrations: mailbox, DMS, SSO, Teams", I, I, "A", "R"],
+      ["Infrastructure and hosting (Model A, PwC-hosted)", I, I, "A / R", Cc],
+      ["Infrastructure and hosting (Model B, SaaS)", I, I, Cc, "A / R"],
+      ["Platform and AI model: releases, fixes, patches", I, I, I, "A / R"],
+      ["Data migration: extracts and reconciliation sign-off", "A", Cc, "R", "R"],
+      ["Security review and VAPT", I, Cc, "A", "R"],
+      ["UAT and pilot", "A / R", Cc, Cc, "R"],
+      ["Training and change management", "A", I, I, "R"],
     ];
-    table(s, rows, MX, 1.72, CW, [4.3, 1.3, 1.3, 1.75, 1.75, 1.73], { fs: 10.5, center: true, rowH: 0.36 });
+    table(s, rows, MX, 1.72, CW, [4.73, 1.6, 1.6, 2.1, 2.1], { fs: 10.5, center: true, rowH: 0.36 });
     s.addText("R  responsible     A  accountable     C  consulted     I  informed", { x: MX, y: 6.5, w: 8, h: 0.3, fontSize: 10.5, color: GREY, margin: 0, isTextBox: true });
-    note("RACI is a draft: confirm split of responsibilities between Appinventiv and AIVeda, and PwC owner groups.");
+    note("RACI is a draft: confirm PwC owner groups.");
   }
 
   {
-    const s = content("05  Delivery  ·  Partners", "One accountable partner for PwC: Appinventiv leads delivery, AIVeda provides the platform");
-    const col = (x, fill, tc, title, sub, items) => {
-      s.addShape(pres.shapes.RECTANGLE, { x, y: 1.72, w: 5.95, h: 4.5, fill: { color: fill }, line: { color: fill } });
-      s.addText([{ text: title, options: { bold: true, fontSize: 20, color: tc, breakLine: true } }, { text: sub, options: { fontSize: 12, color: tc === WHITE ? "DCE6FF" : BLUE, bold: true } }],
-        { x: x + 0.3, y: 1.9, w: 5.4, h: 0.85, margin: 0, valign: "top", isTextBox: true });
-      s.addText(items.map((t, j) => ({ text: t, options: { bullet: { indent: 14 }, breakLine: j < items.length - 1, paraSpaceAfter: 6 } })),
-        { x: x + 0.3, y: 2.9, w: 5.4, h: 3.2, fontSize: 12.5, color: tc === WHITE ? WHITE : INK, margin: 0, valign: "top", isTextBox: true });
-    };
-    col(MX, INK, WHITE, "Appinventiv", "Delivery and account lead", ["Single point of contact and contract owner for PwC", "Programme management, discovery and solution design", "Configuration of workflows, agents, rules and roles", "Integrations, data migration and testing", "Training, change management and hypercare", "First- and second-line support with agreed SLAs"]);
-    col(MX + 6.18, TINT, INK, "AIVeda", "Platform provider: Lira Unity and Lira LLM", ["Lira Unity platform, Lira LLM and the product roadmap", "Platform releases, security patches and fixes", "Hosting and operations of the SaaS environment (Model B)", "Third-line platform support to Appinventiv", "Platform security documentation and certifications"]);
-    s.addText("PwC contracts with one party and has one escalation path. The partner split is managed by Appinventiv.", { x: MX, y: 6.35, w: CW, h: 0.35, fontSize: 11.5, italic: true, color: DEEP, margin: 0, isTextBox: true });
-    note("Appinventiv vs AIVeda roles: confirm the commercial and delivery relationship (who contracts, who hosts SaaS, who provides L3) before sending.");
+    const s = content("05  Delivery  ·  One partner", "One partner, one contract: Appinventiv is accountable for the whole solution, end to end");
+    const it = [
+      ["LuLayers", "Platform and AI model", "Lira Unity, the AI model and their releases, patches and fixes"],
+      ["LuWorkflow", "Configuration", "Workflows, agents, rules, roles and letter types, set up for PwC"],
+      ["LuPlug", "Integration", "Mailbox, DMS, SSO, Teams and other systems PwC chooses"],
+      ["LuDatabase", "Data migration", "7 years of compliance records, reconciled and signed off"],
+      ["LuServer", "Hosting and operations", "PwC-hosted support, or the full SaaS service under Model B"],
+      ["LuShieldCheck", "Security", "Security controls, VAPT support and audit evidence"],
+      ["LuGraduationCap", "Adoption", "Training, change management, pilot and hypercare"],
+      ["LuLifeBuoy", "Support", "Application and AI model support (levels 2 and 3) with agreed SLAs"],
+    ];
+    for (let i = 0; i < it.length; i++) {
+      const c = i % 4, r = Math.floor(i / 4);
+      await card(s, MX + c * 3.07, 1.72 + r * 2.2, 2.92, 2.02, { icon: it[i][0], title: it[i][1], body: it[i][2], fs: 11.5, tfs: 13.5 });
+    }
+    s.addText("PwC contracts with Appinventiv and has one team, one plan and one escalation path for everything in this proposal.", { x: MX, y: 6.3, w: CW, h: 0.4, fontSize: 12.5, bold: true, color: DEEP, margin: 0, isTextBox: true });
   }
 
   {
     const s = content("05  Delivery  ·  Support", "Support model: tiered support with defined response and resolution times (to be completed)");
     const tiers = [
-      ["L1", "PwC service desk", "Password resets, access requests, how-to questions; logs tickets"],
-      ["L2", "Appinventiv support", "Configuration issues, workflow and agent behaviour, integrations, data fixes"],
-      ["L3", "AIVeda platform team", "Platform defects, model issues, releases and security patches"],
+      ["L1", "PwC service desk and IT", "Access requests, how-to questions and the infrastructure (Model A); logs tickets"],
+      ["L2", "Appinventiv application support", "Configuration issues, workflow and agent behaviour, integrations, data fixes"],
+      ["L3", "Appinventiv platform engineering", "Platform defects, AI model issues, releases and security patches; remote access only through the bastion when PwC grants it"],
     ];
     tiers.forEach((t, i) => {
       const y = 1.75 + i * 1.12;
@@ -1378,7 +1612,7 @@ async function build() {
       ["Risk", "Mitigation", "Owner"],
       ["AI drafts are wrong or incomplete", "Placeholders, completeness check and mandatory human gates; Quality and Risk sampling", "Appinventiv · PwC Risk"],
       ["Confidential data crosses a Chinese wall", "Department and engagement scope, access-aware retrieval, audit of access; tested in UAT", "Appinventiv · PwC Risk"],
-      ["Data residency or model hosting not acceptable", "Private Lira LLM; PwC-hosted option; Singapore region for SaaS", "AIVeda · PwC IT"],
+      ["Data residency or model hosting not acceptable", "Private model inside PwC’s network; no internet access from the AI zone; Singapore region for SaaS", "Appinventiv · PwC IT"],
       ["Migration quality (7 years of records)", "Profiling in discovery; reconciliation counts and samples signed off by PwC", "Appinventiv · PwC Tax"],
       ["Low adoption by teams", "Pilot department, champions, training, tray in daily use, management dashboards", "PwC Tax · Appinventiv"],
       ["Proposed items turn out to need build", "Resolved in discovery with price impact agreed before build", "Appinventiv"],
@@ -1398,7 +1632,7 @@ async function build() {
       ["Dimension", "Model A: PwC-hosted", "Model B: SaaS (managed by us)"],
       ["Where it runs", "PwC’s cloud tenancy or data centre (on-prem / VPC)", "Dedicated single-tenant environment in a Singapore region"],
       ["Infrastructure cost", "Borne by PwC", "Included in subscription"],
-      ["Lira LLM hosting", "Inside PwC’s boundary", "Private instance in our managed environment"],
+      ["AI model hosting", "Inside PwC’s network (Lira LLM or open-source model)", "Private instance in the dedicated environment"],
       ["Upgrades and patches", "Delivered by us; deployed in PwC change windows", "Applied by us with release notes and notice"],
       ["Security operations", "PwC SOC with our L3 support", "Our operations team, reporting to PwC"],
       ["Licensing basis", "Perpetual or term licence for 600 named users", "Per user per month (600 users), annual commitment"],
@@ -1408,6 +1642,7 @@ async function build() {
     ];
     table(s, rows, MX, 1.72, CW, [2.6, 4.77, 4.76], { fs: 11, rowH: 0.42 });
     note("Commercial model structure (hosting regions, licence basis, responsibilities) to be confirmed before submission.");
+    s.addText("Our price is the same whichever AI model PwC chooses (Lira LLM or an open-source model): the set-up effort is the same.", { x: MX, y: 6.25, w: CW, h: 0.35, fontSize: 11.5, bold: true, color: DEEP, margin: 0, isTextBox: true });
   }
 
   {
@@ -1416,7 +1651,7 @@ async function build() {
       ["#", "Component", "Basis", "Qty", "Unit price (SGD)", "Total (SGD)"],
       ["A0", "Discovery phase: configuration design and confirmation of proposed items", "Fixed fee, [  ] weeks", "1", "[  ]", "[  ]"],
       ["A1", "Lira Unity platform licence", "Named users", "600", "[  ]", "[  ]"],
-      ["A2", "Lira LLM private deployment licence", "Per environment", "[  ]", "[  ]", "[  ]"],
+      ["A2", "AI model deployment: Lira LLM or an open-source model (same price)", "Per environment", "[  ]", "[  ]", "[  ]"],
       ["A3", "Implementation and configuration (workflows, agents, rules, roles)", "Fixed fee", "1", "[  ]", "[  ]"],
       ["A4", "Integrations (IRAS mailbox, DMS, SSO, others)", "Per integration", "[  ]", "[  ]", "[  ]"],
       ["A5", "Data migration (7 years, compliance data)", "Fixed fee", "1", "[  ]", "[  ]"],
@@ -1425,7 +1660,7 @@ async function build() {
       ["A7", "Annual support and maintenance", "% of licence per year", "[  ]%", "", "[  ]"],
       ["A8", "Model updates and agent tuning", "Per year", "1", "[  ]", "[  ]"],
       ["", { text: "Recurring total (per year)", options: { bold: true, color: INK } }, "", "", "", { text: "[  ]", options: { bold: true, color: INK } }],
-      ["", { text: "Infrastructure (PwC-borne, indicative sizing)", options: { italic: true } }, "Compute, GPU, storage", "", "", "[ for information ]"],
+      ["", { text: "Infrastructure (PwC-borne; see bill of materials, section 04)", options: { italic: true } }, "Compute, GPU, storage", "", "", "[ for information ]"],
     ];
     table(s, rows, MX, 1.72, CW, [0.55, 5.3, 2.35, 0.9, 1.53, 1.5], { fs: 11, rowH: 0.35 });
     s.addText("Payment milestones: [  ]% on signing  ·  [  ]% on discovery sign-off  ·  [  ]% on UAT sign-off  ·  [  ]% on go-live  ·  support billed annually in advance", { x: MX, y: 6.5, w: CW, h: 0.3, fontSize: 11, color: GREY, margin: 0, isTextBox: true });
@@ -1437,7 +1672,7 @@ async function build() {
       ["#", "Component", "Basis", "Qty", "Unit price (SGD)", "Total per year (SGD)"],
       ["B1", "Lira Unity subscription", "Per user per month", "600", "[  ]", "[  ]"],
       ["B2", "Platform and hosting fee (dedicated tenant, Singapore region)", "Per year", "1", "[  ]", "[  ]"],
-      ["B3", "AI usage allowance (Lira LLM tokens / agent runs)", "Included up to [  ] per month", "", "", "Included"],
+      ["B3", "AI usage allowance (tokens / agent runs, any model)", "Included up to [  ] per month", "", "", "Included"],
       ["B4", "Usage above allowance", "Per [  ] tokens or runs", "As used", "[  ]", "[  ]"],
       ["B5", "Storage above [  ] TB", "Per TB per month", "As used", "[  ]", "[  ]"],
       ["", { text: "Recurring total (per year)", options: { bold: true, color: INK } }, "", "", "", { text: "[  ]", options: { bold: true, color: INK } }],
@@ -1515,7 +1750,7 @@ async function build() {
   {
     const s = content("07  Next steps", "Next steps: a decision from PwC, then discovery starts. No further demo sessions are needed");
     const steps = [
-      ["Now", "Review this proposal", "Functional answers are in section 03. Technical answers (architecture, security, sizing for 600 users) follow in writing in section 04."],
+      ["Now", "Review this proposal", "Functional answers are in section 03; architecture, security and sizing for 600 users are in section 04."],
       ["Decision", "Choose the model", "PwC-hosted or SaaS, the pilot department and the DMS target (Nextcloud or SharePoint)."],
       ["Contract", "Sign discovery and build", "Statement of work for discovery, with build, migration and rollout priced as options to confirm at its end."],
       ["Discovery: [ ] weeks", "Configure and confirm", "Everything labelled platform capability or proposed approach is configured or resolved, then build and pilot begin."],
