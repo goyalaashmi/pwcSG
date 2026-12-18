@@ -245,7 +245,7 @@ async function build() {
     s.addText("A co-pilot platform on Lira Unity: AI agents prepare the work, your teams review and decide, and clients approve before anything is filed.", { x: MX, y: 4.5, w: 7.3, h: 0.9, fontSize: 16, color: "BFC6D4", margin: 0, valign: "top", isTextBox: true });
     s.addText([
       { text: "Functional, technical and commercial proposal", options: { bold: true, color: WHITE, breakLine: true } },
-      { text: "December 2026  ·  Draft for discussion", options: { color: "8A93A6" } },
+      { text: "Revised December 2026, after our second session  ·  Draft for discussion", options: { color: "8A93A6" } },
     ], { x: MX, y: 5.85, w: 7, h: 0.7, fontSize: 12, margin: 0, isTextBox: true });
   }
 
@@ -253,22 +253,23 @@ async function build() {
   {
     const s = content("Contents", "What this document covers");
     const items = [
-      ["", "Executive summary", "The proposal on one page, and what it means for PwC"],
+      ["", "Executive summary", "The proposal on one page, and what changed since our last version"],
       ["01", "Context and problem statement", "Why tax correspondence needs a co-pilot, not another tool"],
       ["02", "Solution overview", "Lira Unity, the co-pilot model, the end-to-end flow and data flow"],
-      ["03", "Functional solution", "Roles, workflow, approvals, agents, guardrails, client sign-off, chat, connectors and migration"],
-      ["04", "Technical solution", "Architecture, sizing, AI model hosting, security, DR and operations"],
+      ["03", "Functional solution", "Configure with Lira, roles, workflow, approvals, agents, guardrails, client sign-off, connectors"],
+      ["04", "Technical solution", "Three hosting options, Azure infrastructure, three environments, HA, updates, security"],
       ["05", "Delivery approach", "Discovery, implementation plan, RACI, support model and risks"],
       ["06", "Market benchmark", "Lira Unity against established products: fit, value and five-year cost"],
-      ["07", "Commercial framework", "Two models, PwC-hosted and SaaS, with inclusions and exclusions"],
-      ["08", "Next steps", "Decision and mobilisation"],
+      ["07", "Commercial framework", "Three-year cost of each hosting option, optional items, change-request rate"],
+      ["08", "Your questions answered", "Every question from our last session and your email"],
+      ["09", "Next steps", "Decision and mobilisation"],
     ];
     items.forEach((it, i) => {
-      const y = 1.62 + i * 0.56;
-      s.addText(it[0] || "—", { x: MX, y, w: 0.9, h: 0.52, fontFace: "Arial", fontSize: 22, bold: true, color: BLUE, margin: 0, valign: "middle", isTextBox: true });
-      s.addText([{ text: it[1], options: { bold: true, fontSize: 15, color: INK, breakLine: true } }, { text: it[2], options: { fontSize: 11.5, color: GREY } }],
-        { x: MX + 1.0, y, w: 7.2, h: 0.54, margin: 0, valign: "middle", isTextBox: true });
-      s.addShape(pres.shapes.LINE, { x: MX, y: y + 0.53, w: 8.2, h: 0, line: { color: HEX.line, width: 0.75 } });
+      const y = 1.58 + i * 0.5;
+      s.addText(it[0] || "—", { x: MX, y, w: 0.9, h: 0.46, fontFace: "Arial", fontSize: 20, bold: true, color: BLUE, margin: 0, valign: "middle", isTextBox: true });
+      s.addText([{ text: it[1], options: { bold: true, fontSize: 14, color: INK, breakLine: true } }, { text: it[2], options: { fontSize: 11, color: GREY } }],
+        { x: MX + 1.0, y, w: 7.2, h: 0.48, margin: 0, valign: "middle", isTextBox: true });
+      s.addShape(pres.shapes.LINE, { x: MX, y: y + 0.48, w: 8.2, h: 0, line: { color: HEX.line, width: 0.75 } });
     });
     // reading guide
     s.addShape(pres.shapes.RECTANGLE, { x: 9.3, y: 1.62, w: 3.43, h: 5.0, fill: { color: TINT }, line: { color: TINT } });
@@ -290,7 +291,7 @@ async function build() {
     const s = content("Executive summary", "A co-pilot for tax correspondence: agents prepare, PwC people decide, clients approve");
     const blocks = [
       ["The problem", "LuTriangleAlert", "IRAS letters arrive in shared mailboxes and move by email from triage to drafting, review and client approval. Deadlines are tracked by hand, and the evidence of who approved what is scattered."],
-      ["What we propose", "LuWorkflow", "Lira Unity, an agentic workflow platform, configured for PwC: agents read and match each letter, draft a first reply and chase deadlines. PwC’s hierarchy reviews and signs off, and the client approves on a private page."],
+      ["What we propose", "LuWorkflow", "Lira Unity, an agentic workflow platform, configured for PwC: agents read and match each letter, draft a first reply and chase deadlines. Processes are described in plain English and Lira builds them. PwC’s hierarchy reviews and signs off, and the client approves by email, on a private page or in Teams."],
       ["Why it is safe", "LuShieldCheck", "Nothing leaves the firm without a person signing it. Department and engagement walls, append-only audit history, versioned workflows and a privately hosted model keep PwC in control."],
       ["Why it lasts", "LuSettings2", "Roles, approval steps, rules, letter types and YA changes are configuration, not code, so annual changes need no rebuild."],
     ];
@@ -305,17 +306,17 @@ async function build() {
     s.addShape(pres.shapes.RECTANGLE, { x: 8.6, y: 1.68, w: 4.13, h: 4.95, fill: { color: INK }, line: { color: INK } });
     s.addText("Where we are", { x: 8.85, y: 1.85, w: 3.7, h: 0.35, fontSize: 14, bold: true, color: WHITE, margin: 0, isTextBox: true });
     const facts = [
-      ["2", "recorded demos of the core flow: client approves; client asks for a change"],
-      ["5", "workflow stages, from mailbox to IRAS submission, configured without code"],
+      ["3", "recorded demos: a process configured from one description, a client who approves, a client who asks for a change"],
+      ["3", "hosting options: we host; we host with data in PwC’s Azure; PwC hosts"],
+      ["3", "environments in every option: development, staging and production"],
       ["600", "PwC users in scope, with 7 years of compliance history to migrate"],
-      ["2", "commercial models: PwC-hosted or SaaS"],
     ];
     facts.forEach((f, i) => {
       const y = 2.32 + i * 0.82;
       s.addText(f[0], { x: 8.85, y, w: 1.0, h: 0.62, fontFace: "Arial", fontSize: 26, bold: true, color: SKY, margin: 0, valign: "middle", isTextBox: true });
       s.addText(f[1], { x: 9.85, y, w: 2.7, h: 0.62, fontSize: 11, color: "DCE6FF", margin: 0, valign: "middle", isTextBox: true });
     });
-    s.addText([{ text: "The ask  ", options: { bold: true, color: WHITE } }, { text: "Choose a hosting model and start a paid discovery phase, in which every item labelled platform capability or proposed approach is configured or confirmed.", options: { color: "DCE6FF" } }],
+    s.addText([{ text: "The ask  ", options: { bold: true, color: WHITE } }, { text: "Choose a hosting option and start a paid discovery phase, in which every item labelled platform capability or proposed approach is configured or confirmed.", options: { color: "DCE6FF" } }],
       { x: 8.85, y: 5.65, w: 3.7, h: 0.9, fontSize: 11, margin: 0, valign: "top", isTextBox: true });
   }
 
@@ -337,6 +338,24 @@ async function build() {
         { x: x + 0.24, y: y + 1.82, w: 3.5, h: 0.3, fontSize: 10, margin: 0, isTextBox: true });
     }
     s.addText("We have not put numbers on these benefits. PwC’s baseline is measured in discovery and the targets are agreed for the pilot.", { x: MX, y: 6.6, w: CW, h: 0.3, fontSize: 10, italic: true, color: HEX.mute, margin: 0, isTextBox: true });
+  }
+
+  {
+    const s = content("Executive summary  ·  What changed", "What changed since our last proposal, following our second session and your email");
+    const ch = [
+      ["LuSparkles", "Configure with Lira", "A new recorded demo: Tax Operations describes the IRAS letter process in plain English, Lira asks three questions, proposes the flow and agents, tests them in the sandbox, and the department head approves.", "Section 03"],
+      ["LuServer", "Three hosting options", "Appinventiv hosts; Appinventiv hosts with PwC’s data in PwC’s Azure; or PwC hosts. Each with where processing happens and where data lives.", "Section 04"],
+      ["LuLayers", "Three environments", "Development, staging and production in every option, with approved, versioned promotion between them.", "Section 04"],
+      ["LuCloud", "Azure infrastructure", "Recommended Azure services and GPU sizes for each environment when PwC hosts, plus HA, DR and the update model.", "Section 04"],
+      ["LuReceipt", "Three-year commercials", "The same cost structure for each option over three years: subscription, maintenance, professional services and the change-request rate, with optional items.", "Section 07"],
+      ["LuMessageCircleQuestion", "Your questions answered", "Every question from the session and your email, answered with its status: demonstrated, platform capability or proposed approach.", "Section 08"],
+    ];
+    for (let i = 0; i < ch.length; i++) {
+      const c = i % 3, r = Math.floor(i / 3);
+      const x = MX + c * 4.1, y = 1.72 + r * 2.42;
+      await card(s, x, y, 3.93, 2.25, { icon: ch[i][0], iconInline: true, title: ch[i][1], body: ch[i][2], fs: 11.5, tfs: 13.5 });
+      s.addText(ch[i][3], { x: x + 0.24, y: y + 1.88, w: 3.5, h: 0.28, fontSize: 10, bold: true, color: DEEP, margin: 0, isTextBox: true });
+    }
   }
 
   // ======================= 01 CONTEXT =======================
@@ -505,24 +524,139 @@ async function build() {
   section("03 Functional solution");
   divider("03", "Functional solution", "How the platform is set up, how work flows through the hierarchy, and how it stays correct, controlled and adaptable year after year.");
 
-  // Demo videos
+  // Demo videos (three recordings)
   {
-    const s = content("03  Functional solution  ·  Demo", "Two recorded scenarios show the full flow, the positive path and a client-requested change", "Positive and negative scenarios", "D");
+    const s = content("03  Functional solution  ·  Demo", "Three recorded demos: a process configured from one description, a client who approves, and a client who asks for a change", "How the platform works end to end", "D");
     const vids = [
-      { file: "demo1_client_approves.mp4", poster: "poster1.jpg", t: "Scenario A: client approves first time", d: "Harbourline Logistics. Firm set-up, client onboarding, workflow and agent configuration, then one IRAS letter from mailbox to client approval and submission.", dur: "5 min 24 s" },
-      { file: "demo2_client_requests_change.mp4", poster: "poster2.jpg", t: "Scenario B: client asks for a change", d: "Kranji Cold Chain. The client spots incorrect figures and sends the reply back. The team corrects it, the engagement leader signs again and the client approves version 2.", dur: "4 min 37 s" },
+      { file: "demo3_configure_with_lira.mp4", poster: "poster3.jpg", t: "New: configure with Lira", d: "Lira Compliance. Tax Operations describes the IRAS letter process in plain English; Lira asks three questions, proposes the flow and two agents, tests them in the sandbox, and the department head approves. Three letters then run live.", dur: "5 min 10 s" },
+      { file: "demo1_client_approves.mp4", poster: "poster1.jpg", t: "Client approves first time", d: "Harbourline Logistics. One IRAS letter from the mailbox to the client’s approval on a private page, and submission.", dur: "4 min 12 s" },
+      { file: "demo2_client_requests_change.mp4", poster: "poster2.jpg", t: "Client asks for a change", d: "Kranji Cold Chain. The client sends the reply back; the team corrects it, the engagement leader signs again and the client approves version 2.", dur: "4 min 58 s" },
     ];
-    for (let i = 0; i < 2; i++) {
-      const v = vids[i], x = MX + i * 6.2, w = 5.93, vh = w * 9 / 16 * 0.95;
+    for (let i = 0; i < 3; i++) {
+      const v = vids[i], x = MX + i * 4.1, w = 3.93, vh = w * 9 / 16 * 0.95;
       const cover = "image/jpeg;base64," + fs.readFileSync(path.join(S, "media", v.poster)).toString("base64");
       s.addMedia({ type: "video", path: path.join(S, "media", v.file), x, y: 1.75, w, h: vh, cover });
-      s.addText([{ text: v.t, options: { bold: true, fontSize: 15, color: INK, breakLine: true } }, { text: v.d, options: { fontSize: 12, color: GREY } }],
-        { x, y: 1.85 + vh, w, h: 1.05, margin: 0, valign: "top", isTextBox: true });
-      s.addText([{ text: "▶  Watch online: ", options: { bold: true, color: BLUE } }, { text: "[link to be added]", options: { color: GREY } }, { text: "   ·   " + v.dur, options: { color: HEX.mute } }],
-        { x, y: 2.95 + vh, w: 4.6, h: 0.3, fontSize: 11, margin: 0, isTextBox: true });
-      if (i === 0) note("Demo video links: videos are embedded in the deck (play in slideshow). Add hosted links (SharePoint, YouTube unlisted or Vimeo) for readers outside PowerPoint.");
+      if (i === 0) pill(s, "NEW SINCE OUR LAST PROPOSAL", x + 0.1, 1.85, 2.6, BLUE, WHITE, 9, 0.26);
+      s.addText([{ text: v.t, options: { bold: true, fontSize: 14, color: INK, breakLine: true } }, { text: v.d, options: { fontSize: 11, color: GREY } }],
+        { x, y: 1.85 + vh, w, h: 1.85, margin: 0, valign: "top", isTextBox: true });
+      s.addText([{ text: "▶  Watch online: ", options: { bold: true, color: BLUE } }, { text: "[link]", options: { color: GREY } }, { text: "   ·   " + v.dur, options: { color: HEX.mute } }],
+        { x, y: 3.78 + vh, w, h: 0.3, fontSize: 10.5, margin: 0, isTextBox: true });
     }
-    s.addText("Both videos play inside this deck in slideshow mode. Screenshots on the following slides come from these recordings. The demo uses a fictional firm (Taxpost Advisory) and specimen IRAS letters.", { x: MX, y: 6.6, w: CW, h: 0.3, fontSize: 10, italic: true, color: HEX.mute, margin: 0, isTextBox: true });
+    note("Demo video links: add hosted links (SharePoint, unlisted YouTube or Vimeo) for readers outside PowerPoint. The new demo was trimmed to remove its opening and closing title cards.");
+    s.addText("All three videos play inside this deck in slideshow mode. The demos use fictional firms (Lira Compliance, Taxpost Advisory) and specimen IRAS letters.", { x: MX, y: 6.6, w: CW, h: 0.3, fontSize: 10, italic: true, color: HEX.mute, margin: 0, isTextBox: true });
+  }
+
+  // ---- Configure with Lira: the eight steps
+  {
+    const s = content("03  Functional  ·  Configure with Lira", "A process starts as a plain-English description: Lira turns it into a tested, approved workflow in eight visible steps", "Ease of configuration", "D");
+    shot(s, "v3_describe.jpg", MX, 1.72, 6.3, [[0.85, 0.42], [0.86, 0.57], [0.85, 0.71]], 480 / 848);
+    const steps = [
+      ["1", "Brief", "What you want, in your words"], ["2", "Questions", "Lira asks what the description misses"],
+      ["3", "Proposal", "The whole flow on one screen"], ["4", "Agents", "Which agents help, and what each does"],
+      ["5", "Inspect", "Every step, owner and timeline"], ["6", "Versions", "Each change is a new version"],
+      ["7", "Sandbox", "Tested with scenarios, no real data"], ["8", "Go live", "Approved by the department head"],
+    ];
+    steps.forEach((st, i) => {
+      const y = 1.72 + i * 0.5;
+      s.addText(st[0], { shape: pres.shapes.OVAL, x: 7.25, y: y + 0.04, w: 0.36, h: 0.36, fill: { color: i === 7 ? GREEN : BLUE }, line: { color: WHITE }, color: WHITE, fontSize: 11, bold: true, align: "center", valign: "middle", margin: 0, isTextBox: true });
+      s.addText([{ text: st[1] + "  ", options: { bold: true, color: INK } }, { text: st[2], options: { color: GREY } }], { x: 7.75, y, w: 5.0, h: 0.44, fontSize: 12, margin: 0, valign: "middle", isTextBox: true });
+    });
+    s.addText([
+      { text: "In the demo  ", options: { bold: true, color: INK } },
+      { text: "①  Priya Nair, head of Tax Operations, writes how IRAS letters should be handled  ②  …and picks the department that owns the process  ③  Common processes can also start from the process gallery", options: { color: GREY } },
+    ], { x: MX, y: 5.45, w: 6.3, h: 0.9, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true });
+    s.addText("No connectors or integrations are needed to start: Lira asks for them when the flow needs them.", { x: 7.25, y: 5.85, w: 5.5, h: 0.5, fontSize: 11.5, bold: true, color: DEEP, margin: 0, valign: "top", isTextBox: true });
+  }
+
+  {
+    const s = content("03  Functional  ·  Configure with Lira", "Lira asks only what the description doesn’t answer, then shows the whole process with a lane for each party", "Workflow configuration", "D");
+    shot(s, "v3_questions.jpg", MX, 1.72, 5.9, [[0.3, 0.3], [0.3, 0.6]], 480 / 848);
+    shot(s, "v3_proposal.jpg", MX + 6.2, 1.72, 5.9, [[0.5, 0.33], [0.24, 0.62], [0.68, 0.62]], 480 / 848);
+    s.addText([
+      { text: "Questions  ", options: { bold: true, color: INK } },
+      { text: "①  Who is told when a step is overdue, and how (email, Teams or in-app)  ②  How client approval is collected and where letters are filed in SharePoint. Each answer can be a suggested option or free text.", options: { color: GREY } },
+    ], { x: MX, y: 5.2, w: 5.9, h: 1.4, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true });
+    s.addText([
+      { text: "Proposal  ", options: { bold: true, color: INK } },
+      { text: "①  Deadline fit (10 days end to end), approvals and framework checks  ②  Lanes for the manager, engagement team, engagement leader, agents and Tax Operations  ③  Click any step to see what it does, who owns it and its timeline", options: { color: GREY } },
+    ], { x: MX + 6.2, y: 5.2, w: 5.9, h: 1.4, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true });
+  }
+
+  {
+    const s = content("03  Functional  ·  Configure with Lira", "Changes are asked for in plain words; each one is a new version that can be compared with the last or rolled back", "Change control and versioning", "D");
+    shot(s, "v3_iterate.jpg", MX, 1.72, 5.9, [[0.2, 0.42], [0.7, 0.3], [0.7, 0.62]], 480 / 848);
+    shot(s, "v3_agents.jpg", MX + 6.2, 1.72, 5.9, [[0.3, 0.22], [0.75, 0.22], [0.3, 0.55]], 480 / 848);
+    s.addText([
+      { text: "Iterate  ", options: { bold: true, color: INK } },
+      { text: "①  Priya asks for fields the intake agent should read and for late steps to escalate to the engagement leader  ②  Lira makes version 2 and lists what changed  ③  Each version can be compared with the one before, or rolled back", options: { color: GREY } },
+    ], { x: MX, y: 5.2, w: 5.9, h: 1.4, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true });
+    s.addText([
+      { text: "Agents  ", options: { bold: true, color: INK } },
+      { text: "①  An intake agent reads, classifies, matches, files and routes each letter  ②  A drafting agent writes the first draft of the response  ③  Each agent’s job, autonomy, steps and touchpoints are spelt out before anything is built", options: { color: GREY } },
+    ], { x: MX + 6.2, y: 5.2, w: 5.9, h: 1.4, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true });
+  }
+
+  {
+    const s = content("03  Functional  ·  Test and release", "Nothing reaches real people untested or unapproved: sandbox scenarios first, then the department head approves the release", "Maker-checker and safe deployment", "D");
+    shot(s, "v3_sandbox.jpg", MX, 1.72, 5.9, [[0.3, 0.2], [0.45, 0.42]], 480 / 848);
+    shot(s, "v3_approve.jpg", MX + 6.2, 1.72, 5.9, [[0.8, 0.27], [0.8, 0.48], [0.95, 0.96]], 480 / 848);
+    s.addText([
+      { text: "Sandbox  ", options: { bold: true, color: INK } },
+      { text: "①  Each version is tested with scenarios built from PwC’s own documents: routes, owners and timelines  ②  In the demo, 7 of 7 scenarios passed before release was requested", options: { color: GREY } },
+    ], { x: MX, y: 5.2, w: 5.9, h: 1.4, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true });
+    s.addText([
+      { text: "Governance  ", options: { bold: true, color: INK } },
+      { text: "①  Daniel Wong, who approves releases for Tax Operations, sees exactly what goes live: steps, agents, sandbox result  ②  …and the checks still open  ③  He approves, or rejects with a reason. Only then are the agents switched on", options: { color: GREY } },
+    ], { x: MX + 6.2, y: 5.2, w: 5.9, h: 1.4, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true });
+  }
+
+  {
+    const s = content("03  Functional  ·  Agent Studio", "Every agent’s playbook, trigger and schedule can be read and changed in Agent Studio, and every run is logged", "Agents and scheduling", "D");
+    shot(s, "v3_playbook.jpg", MX, 1.72, 5.9, [[0.35, 0.26], [0.42, 0.55]], 480 / 848);
+    shot(s, "v3_runs.jpg", MX + 6.2, 1.72, 5.9, [[0.5, 0.32], [0.7, 0.55]], 480 / 848);
+    s.addText([
+      { text: "Playbook  ", options: { bold: true, color: INK } },
+      { text: "①  The intake agent’s steps, in order: read the letter, work out its type, summary and reply-by date, find the client, open the case, file the letter in SharePoint, email the team  ②  The central IRAS mailbox is its trigger", options: { color: GREY } },
+    ], { x: MX, y: 5.2, w: 5.9, h: 1.4, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true });
+    s.addText([
+      { text: "Runs  ", options: { bold: true, color: INK } },
+      { text: "①  Each letter is one run: what the agent read and what it did  ②  Schedules (for example every 15 minutes, or continuous in office hours) are set on the agent, not in code", options: { color: GREY } },
+    ], { x: MX + 6.2, y: 5.2, w: 5.9, h: 1.4, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true });
+  }
+
+  {
+    const s = content("03  Functional  ·  From mailbox to case", "Each letter is read, classified, matched to its client, filed in SharePoint and opened as a case with its team", "Letter intake and classification", "D");
+    shot(s, "v3_mailbox.jpg", MX, 1.72, 3.93, [[0.45, 0.2]], 480 / 848);
+    shot(s, "v3_cases.jpg", MX + 4.1, 1.72, 3.93, [[0.62, 0.32]], 480 / 848);
+    shot(s, "v3_case.jpg", MX + 8.2, 1.72, 3.93, [[0.35, 0.45]], 480 / 848);
+    const cap = [
+      ["Three letters arrive", "A Certificate of Residence query, a Notice of Assessment and a Stamp Duty letter reach the central mailbox."],
+      ["Each becomes a case", "With its client, type, reply-by date and owner. A letter whose type is not configured is marked Other."],
+      ["Everything in one record", "The agent’s summary, what IRAS asks for, the IRAS reference, the team, and the original letter attached."],
+    ];
+    cap.forEach((c, i) => s.addText([{ text: c[0], options: { bold: true, color: INK, breakLine: true } }, { text: c[1], options: { color: GREY } }],
+      { x: MX + i * 4.1, y: 4.1, w: 3.93, h: 1.1, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true }));
+    shot(s, "v3_sharepoint.jpg", MX, 5.25, 2.4, [], 480 / 848);
+    shot(s, "v3_mgrmail.jpg", MX + 2.6, 5.25, 2.4, [], 480 / 848);
+    s.addText([{ text: "Filed and announced  ", options: { bold: true, color: INK } }, { text: "The letter is filed in the client’s SharePoint folder, named by its date and type, and the manager gets an email with the summary and a link to the case, copied to the engagement leader and team.", options: { color: GREY } }],
+      { x: MX + 5.25, y: 5.3, w: 6.8, h: 1.2, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true });
+  }
+
+  {
+    const s = content("03  Functional  ·  Draft, sign-off and send", "The team checks the draft, the engagement leader signs it off as a PDF, and the client receives it, with reminders and escalation on every step", "Drafting, approvals and SLAs", "D");
+    shot(s, "v3_draft.jpg", MX, 1.72, 3.93, [[0.45, 0.45]], 480 / 848);
+    shot(s, "v3_signoff.jpg", MX + 4.1, 1.72, 3.93, [[0.5, 0.88]], 480 / 848);
+    shot(s, "v3_escalate.jpg", MX + 8.2, 1.72, 3.93, [[0.5, 0.25]], 480 / 848);
+    const cap = [
+      ["Draft", "The drafting agent writes from the letter and summary. Anything only the client knows is marked “to confirm with the client”."],
+      ["Sign-off and send", "The engagement leader signs off; the signed response is attached as a PDF. He sees the email and attachment before it goes to the client."],
+      ["Reminders and escalation", "A letter waiting a day and a half for review escalated to the engagement leader; a nearly due draft sent a reminder. All in the case history."],
+    ];
+    cap.forEach((c, i) => s.addText([{ text: c[0], options: { bold: true, color: INK, breakLine: true } }, { text: c[1], options: { color: GREY } }],
+      { x: MX + i * 4.1, y: 4.1, w: 3.93, h: 1.2, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true }));
+    s.addText([{ text: "Client approval is configurable  ", options: { bold: true, color: INK } }, { text: "This demo emails the signed response to the client contact. The earlier demos collect the client’s approval on a private page, with change requests. Teams is a third option.", options: { color: GREY } }],
+      { x: MX, y: 5.3, w: CW, h: 0.5, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true });
+    await disclaimer(s, MX, 5.9, CW, 0.82);
   }
 
   // Org set-up: departments + users
@@ -1210,7 +1344,7 @@ async function build() {
 
   // ======================= 04 TECHNICAL =======================
   section("04 Technical solution");
-  divider("04", "Technical solution", "A private deployment for 600 users: no prompt, document or answer leaves PwC’s network, and a warm-standby site recovers the service within 4 hours.");
+  divider("04", "Technical solution", "Three hosting options and three environments, then the reference design behind them: sizing, private AI model, security, continuity and operations.");
   const SRC = (t) => ({ text: t, options: { color: t === "Built in" ? GREEN : BLUE, bold: true } });
   const zone = (x, y, w, h, label, note0) => {
     s0.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: TINT }, line: { color: HEX.line, width: 0.75 } });
@@ -1219,6 +1353,265 @@ async function build() {
   const comp = (x, y, w, h, t, sub, hl) => s0.addText([{ text: t, options: { bold: true, color: hl ? WHITE : INK, breakLine: true } }, { text: sub, options: { color: hl ? "DCE6FF" : GREY } }],
     { shape: pres.shapes.RECTANGLE, x, y, w, h, fill: { color: hl ? BLUE : WHITE }, line: { color: hl ? BLUE : HEX.line, width: 0.75 }, fontSize: 9.5, margin: 5, valign: "middle", isTextBox: true });
   let s0;
+
+  // ---------------- HOSTING OPTIONS (answers PwC email questions 1-3) ----------------
+  const OPT = [
+    { k: "1", t: "Option 1  ·  Appinventiv hosts, platform as a service", short: "Appinventiv hosts (PaaS)" },
+    { k: "2", t: "Option 2  ·  Appinventiv hosts, data stays in PwC’s Azure", short: "Appinventiv hosts, data in PwC" },
+    { k: "3", t: "Option 3  ·  PwC hosts in its own Azure tenant", short: "PwC hosts" },
+  ];
+  {
+    const s = content("04  Technical  ·  Hosting options", "Three ways to run Lira Unity: PwC chooses where processing happens and where its data lives", "PwC email, questions 1 to 3");
+    const Y = { text: "", options: {} };
+    const rows = [
+      ["", OPT[0].short, OPT[1].short, OPT[2].short],
+      ["Where Lira Unity runs (application, agents, workflow)", "Appinventiv’s dedicated environment for PwC, on Azure in Singapore", "Appinventiv’s dedicated environment for PwC, on Azure in Singapore", "PwC’s Azure subscription (Southeast Asia region)"],
+      ["Where AI processing happens (the model)", "Private model in the same Appinventiv environment", "Private model in the same Appinventiv environment", "Private model on GPUs in PwC’s subscription"],
+      ["Where PwC data is stored", "Appinventiv environment, Singapore", "PwC’s Azure tenant, Singapore. Appinventiv keeps no copies", "PwC’s Azure tenant, Singapore"],
+      ["What Appinventiv holds", "Everything, encrypted, single-tenant", "Configuration only (workflows, agents, settings) and service metrics", "Nothing. Access only when PwC grants it"],
+      ["Link to PwC systems", "Private connection (VPN or Azure Private Link)", "Azure Private Link to PwC’s data stores and systems", "Inside PwC’s network"],
+      ["Who runs it day to day", "Appinventiv", "Appinventiv, with PwC owning the data stores", "PwC IT, with Appinventiv support"],
+      ["Updates", "Applied by Appinventiv, notified in advance", "Applied by Appinventiv, notified in advance", "Delivered by Appinventiv; PwC chooses the window"],
+      ["Infrastructure cost", "In the subscription", "Platform in the subscription; data stores billed to PwC’s Azure", "PwC’s Azure bill"],
+      ["Time to first environment", "Fastest", "Medium: private link and PwC data stores to set up", "Longest: depends on PwC provisioning, incl. GPU quota"],
+    ];
+    table(s, rows, MX, 1.62, CW, [2.95, 3.06, 3.06, 3.06], { fs: 10.5, rowH: 0.43 });
+    s.addText("In every option: data stays in Singapore, the AI model is private (no public AI service), the model is not trained on PwC data, and there are three environments: development, staging and production.", { x: MX, y: 6.05, w: CW, h: 0.55, fontSize: 11.5, bold: true, color: DEEP, margin: 0, valign: "top", isTextBox: true });
+    level(s, W - MX - lvW("X"), 6.62, "X", "Hosting options 1–3: confirm Appinventiv can run a dedicated single-tenant environment on Azure Southeast Asia (options 1 and 2), and that Lira's data stores can sit in the client's tenant while the application runs in ours (option 2), including latency and support model.");
+  }
+
+  // architecture diagram per option
+  const box = (s, x, y, w, h, title, fill, line, tcolor) => {
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: line, width: 1.25, dashType: "solid" }, objectName: title });
+    s.addText(title, { x: x + 0.12, y: y + 0.06, w: w - 0.24, h: 0.3, fontSize: 11, bold: true, color: tcolor || INK, margin: 0, isTextBox: true });
+  };
+  const node = (s, x, y, w, h, t, sub, hl) => s.addText([{ text: t, options: { bold: true, color: hl ? WHITE : INK, breakLine: !!sub } }, { text: sub || "", options: { color: hl ? "DCE6FF" : GREY } }],
+    { shape: pres.shapes.RECTANGLE, x, y, w, h, fill: { color: hl ? BLUE : WHITE }, line: { color: hl ? BLUE : HEX.line, width: 0.75 }, fontSize: 9.5, margin: 4, valign: "middle", align: "center", isTextBox: true });
+  const tag = (s, x, y, t, color) => pill(s, t, x, y, 0.32 + t.length * 0.068, color, color === AMBER ? INK : WHITE, 8.5, 0.24);
+  const legend = (s) => {
+    tag(s, MX, 6.62, "PROCESSING", BLUE); s.addText("where letters are read, drafted and worked on", { x: MX + 1.1, y: 6.6, w: 3.6, h: 0.28, fontSize: 9.5, color: GREY, margin: 0, isTextBox: true });
+    tag(s, MX + 4.5, 6.62, "DATA AT REST", GREEN); s.addText("where PwC data is stored", { x: MX + 5.78, y: 6.6, w: 2.4, h: 0.28, fontSize: 9.5, color: GREY, margin: 0, isTextBox: true });
+  };
+  const pwcSide = (s, x, y, w, h, extra) => {
+    box(s, x, y, w, h, "PwC Singapore  ·  Azure tenant and Microsoft 365", "F3F7F1", GREEN);
+    node(s, x + 0.2, y + 0.45, 1.55, 0.6, "Entra ID", "SSO, MFA, joiners and leavers");
+    node(s, x + 1.9, y + 0.45, 1.55, 0.6, "IRAS mailbox", "Exchange Online");
+    node(s, x + 0.2, y + 1.15, 1.55, 0.6, "SharePoint", "client folders");
+    node(s, x + 1.9, y + 1.15, 1.55, 0.6, "Staff database", "SQL Server");
+    if (extra) extra();
+  };
+  const users = (s, x, y) => node(s, x, y, 1.7, 0.75, "PwC users", "browser or mobile, through SSO");
+
+  // Option 1
+  {
+    const s = content("04  Technical  ·  " + OPT[0].short, "Option 1: Appinventiv hosts everything in a dedicated environment for PwC; processing and data are both in Singapore", "PwC email, question 1");
+    users(s, MX, 2.2);
+    box(s, 3.0, 1.65, 5.6, 4.7, "Appinventiv  ·  dedicated PwC environment  ·  Azure Southeast Asia (Singapore)", TINT, BLUE, DEEP);
+    node(s, 3.2, 2.15, 2.5, 0.75, "Edge", "web application firewall, TLS, private endpoints");
+    node(s, 5.9, 2.15, 2.5, 0.75, "Lira Unity", "workflow, agents, Agent Studio, governance", true);
+    node(s, 3.2, 3.15, 2.5, 0.75, "Private AI model", "Lira LLM or open-source, on dedicated GPUs", true);
+    node(s, 5.9, 3.15, 2.5, 0.75, "Connectors", "mailbox, SharePoint, SQL, Teams");
+    node(s, 3.2, 4.15, 2.5, 0.75, "Case database", "PostgreSQL, vector index, audit log");
+    node(s, 5.9, 4.15, 2.5, 0.75, "Document store", "letters and signed replies, encrypted");
+    s.addText("Dev  ·  Staging  ·  Production: separate, same design, smaller sizes outside production", { x: 3.2, y: 5.1, w: 5.2, h: 0.35, fontSize: 9.5, italic: true, color: GREY, margin: 0, isTextBox: true });
+    tag(s, 3.2, 5.6, "PROCESSING", BLUE); tag(s, 4.35, 5.6, "DATA AT REST", GREEN);
+    s.addText("both here", { x: 5.65, y: 5.58, w: 1.5, h: 0.28, fontSize: 9.5, color: GREY, margin: 0, isTextBox: true });
+    pwcSide(s, 9.0, 1.65, 3.73, 2.05);
+    arrow(s, MX + 1.7, 2.58, 3.2, 2.52, BLUE);
+    arrow(s, 9.0, 3.1, 8.4, 3.5, HEX.mute, 1.25, "dash");
+    s.addText("private connection; Lira reads the mailbox, files to SharePoint, syncs staff", { x: 9.0, y: 3.78, w: 3.73, h: 0.55, fontSize: 9.5, color: GREY, margin: 0, isTextBox: true });
+    s.addText([{ text: "Data residency  ", options: { bold: true, color: INK } }, { text: "All PwC data, prompts, vectors and logs stay in Azure Southeast Asia (Singapore). The environment is single-tenant: no other client shares its database, model or GPUs.", options: { color: GREY } }],
+      { x: 9.0, y: 4.45, w: 3.73, h: 1.9, fontSize: 10.5, margin: 0, valign: "top", isTextBox: true });
+    legend(s);
+  }
+
+  // Option 2
+  {
+    const s = content("04  Technical  ·  " + OPT[1].short, "Option 2: Appinventiv runs the platform; PwC’s data stays in PwC’s Azure tenant and is processed in memory", "PwC email, question 2");
+    users(s, MX, 2.2);
+    box(s, 3.0, 1.65, 4.6, 3.1, "Appinventiv  ·  dedicated PwC environment  ·  Azure Singapore", TINT, BLUE, DEEP);
+    node(s, 3.2, 2.15, 2.0, 0.75, "Edge", "WAF, TLS");
+    node(s, 5.4, 2.15, 2.0, 0.75, "Lira Unity", "workflow, agents, governance", true);
+    node(s, 3.2, 3.15, 2.0, 0.75, "Private AI model", "on dedicated GPUs", true);
+    node(s, 5.4, 3.15, 2.0, 0.75, "Configuration", "workflows, agents, settings; no PwC content");
+    tag(s, 3.2, 4.15, "PROCESSING", BLUE);
+    s.addText("in memory; nothing kept", { x: 4.35, y: 4.13, w: 2.6, h: 0.28, fontSize: 9.5, color: GREY, margin: 0, isTextBox: true });
+    box(s, 8.0, 1.65, 4.73, 4.7, "PwC  ·  Azure tenant (Singapore)", "F3F7F1", GREEN, "0B6B50");
+    node(s, 8.2, 2.15, 2.1, 0.75, "Private Link endpoint", "no internet path; only Lira’s service can connect", true);
+    node(s, 10.45, 2.15, 2.1, 0.75, "Case database", "Azure PostgreSQL, PwC keys");
+    node(s, 8.2, 3.15, 2.1, 0.75, "Audit and AI logs", "to PwC’s SIEM");
+    node(s, 10.45, 3.15, 2.1, 0.75, "Document store", "Azure Blob, PwC keys");
+    node(s, 8.2, 4.15, 1.4, 0.65, "Entra ID", "SSO");
+    node(s, 9.75, 4.15, 1.4, 0.65, "Mailbox, SharePoint", "");
+    node(s, 11.3, 4.15, 1.25, 0.65, "Staff SQL", "");
+    tag(s, 8.2, 5.05, "DATA AT REST", GREEN);
+    s.addText("all PwC data stays here", { x: 9.5, y: 5.03, w: 3.0, h: 0.28, fontSize: 9.5, color: GREY, margin: 0, isTextBox: true });
+    arrow(s, MX + 1.7, 2.58, 3.2, 2.52, BLUE);
+    arrow(s, 7.4, 2.52, 8.2, 2.52, GREEN, 2);
+    s.addText([
+      { text: "How it works  ", options: { bold: true, color: INK } },
+      { text: "Lira reads a letter or record from PwC’s stores over the private link, works on it in memory, and writes the result back. Caches are cleared after each step. The model keeps no prompts. Keys stay in PwC’s Key Vault, so PwC can cut access at any time.", options: { color: GREY } },
+    ], { x: 3.0, y: 4.95, w: 4.6, h: 1.55, fontSize: 10.5, margin: 0, valign: "top", isTextBox: true });
+    s.addText([{ text: "Trade-off  ", options: { bold: true, color: INK } }, { text: "Each step reads across the private link, so it is a little slower than option 1 and PwC pays for the data stores in its own Azure.", options: { color: GREY } }],
+      { x: 8.2, y: 5.45, w: 4.4, h: 0.85, fontSize: 10.5, margin: 0, valign: "top", isTextBox: true });
+    legend(s);
+    note("Option 2 design (Lira's case DB, documents, vectors and logs in the client's tenant, accessed over Private Link; no persistent content in our environment) is our proposal from the call. On the call it was said that knowledge graphs and metadata stay in our system: confirm with the tech team which stores can live in PwC's tenant.");
+  }
+
+  // Option 3
+  {
+    const s = content("04  Technical  ·  " + OPT[2].short, "Option 3: PwC hosts Lira Unity in its own Azure tenant; processing and data never leave PwC", "PwC email, question 3");
+    users(s, MX, 2.2);
+    box(s, 3.0, 1.65, 9.73, 4.7, "PwC  ·  Azure subscription, Southeast Asia (Singapore), three availability zones", "F3F7F1", GREEN, "0B6B50");
+    node(s, 3.2, 2.15, 2.2, 0.75, "Edge", "Application Gateway with WAF");
+    node(s, 5.6, 2.15, 2.3, 0.75, "Lira Unity on AKS", "web, API, workers, workflow engine", true);
+    node(s, 8.1, 2.15, 2.2, 0.75, "Private AI model", "H100 GPU virtual machines", true);
+    node(s, 10.5, 2.15, 2.0, 0.75, "AI services", "embeddings, reranker");
+    node(s, 3.2, 3.15, 2.2, 0.75, "Azure PostgreSQL", "zone-redundant, pgvector");
+    node(s, 5.6, 3.15, 2.3, 0.75, "Blob storage", "documents, zone-redundant");
+    node(s, 8.1, 3.15, 2.2, 0.75, "Redis", "queues and cache");
+    node(s, 10.5, 3.15, 2.0, 0.75, "Key Vault", "PwC-managed keys");
+    node(s, 3.2, 4.15, 2.2, 0.75, "Entra ID", "SSO, PIM for admins");
+    node(s, 5.6, 4.15, 2.3, 0.75, "Mailbox, SharePoint, SQL", "PwC’s existing systems");
+    node(s, 8.1, 4.15, 2.2, 0.75, "Container registry", "signed Lira images");
+    node(s, 10.5, 4.15, 2.0, 0.75, "Monitor and Sentinel", "logs to PwC’s SIEM");
+    tag(s, 3.2, 5.15, "PROCESSING", BLUE); tag(s, 4.35, 5.15, "DATA AT REST", GREEN);
+    s.addText("both inside PwC. Development, staging and production are separate subscriptions or VNets", { x: 5.65, y: 5.13, w: 6.9, h: 0.3, fontSize: 9.5, color: GREY, margin: 0, isTextBox: true });
+    s.addText([{ text: "Appinventiv access  ", options: { bold: true, color: INK } }, { text: "None by default. For upgrades or a P1 incident, PwC grants time-limited access through Entra PIM; every session is logged.", options: { color: GREY } }],
+      { x: 3.2, y: 5.55, w: 9.3, h: 0.6, fontSize: 10.5, margin: 0, valign: "top", isTextBox: true });
+    arrow(s, MX + 1.7, 2.58, 3.2, 2.52, BLUE);
+    s.addText("Sizing per environment is on the next slide.", { x: MX, y: 3.3, w: 2.2, h: 0.6, fontSize: 10, italic: true, color: HEX.mute, margin: 0, isTextBox: true });
+    legend(s);
+  }
+
+  // Recommended Azure infrastructure, per environment
+  {
+    const s = content("04  Technical  ·  Recommended infrastructure", "Recommended Azure infrastructure when PwC hosts (option 3): three environments, production zone-redundant", "PwC email, question 3 and three environments");
+    const rows = [
+      ["Component", "Production (600 users, 250 at peak)", "Staging (pre-production)", "Development"],
+      ["Region and resilience", "Southeast Asia (Singapore), spread over 3 availability zones", "Southeast Asia, one zone", "Southeast Asia, one zone"],
+      ["Edge", "Application Gateway WAF v2, zone-redundant", "Application Gateway WAF v2", "Shared with staging"],
+      ["Application and workers (AKS)", "3 nodes, 16 vCPU / 64 GB each (D16s v5), one per zone", "2 nodes, 8 vCPU / 32 GB (D8s v5)", "2 nodes, 4 vCPU / 16 GB (D4s v5)"],
+      ["AI model (GPU)", "4 × NC80adis H100 v5: 8 × H100 NVL 94 GB, 4 model replicas over 2 zones", "1 × NC80adis H100 v5: 2 × H100, 1 replica", "1 × NC40ads H100 v5: 1 × H100, or share staging’s on a schedule"],
+      ["AI services", "1 GPU VM for embeddings and reranker", "Shared with development", "Shared with staging"],
+      ["Database", "Azure PostgreSQL Flexible, 16 vCPU / 128 GB, zone-redundant HA, 2 TB", "8 vCPU / 64 GB, 512 GB", "4 vCPU / 16 GB, 256 GB"],
+      ["Cache and queue", "Azure Cache for Redis Premium, zone-redundant", "Redis Standard", "Redis Standard (small)"],
+      ["Documents", "Blob storage, zone-redundant, about 6 TB in year 1", "Blob, 1 TB", "Blob, 0.5 TB"],
+      ["Security and operations", "Key Vault with PwC keys, private endpoints, Defender for Cloud, Azure Monitor to Sentinel, Azure Backup (35 days)", "Same controls", "Same controls; no production data"],
+    ];
+    table(s, rows, MX, 1.62, CW, [2.45, 4.18, 2.75, 2.75], { fs: 10, rowH: 0.42 });
+    s.addText("Totals: 11 H100 GPUs across the three environments (8 + 2 + 1). The sizes follow the reference design in this section and are confirmed by a load test before go-live. GPU quota in Southeast Asia must be requested from Microsoft early: it has the longest lead time.", { x: MX, y: 5.95, w: CW, h: 0.6, fontSize: 10.5, color: GREY, margin: 0, valign: "top", isTextBox: true });
+    level(s, W - MX - lvW("X"), 6.62, "X", "Azure SKU mapping is our proposal: confirm NC80adis/NC40ads H100 v5 availability and quota in Southeast Asia (az vm list-skus) and the AI-services GPU size with the tech team.");
+  }
+
+  // Three environments & promotion
+  {
+    const s = content("04  Technical  ·  Environments", "Development, staging and production are separate; a process moves forward only as an approved, versioned package", "Three environments and release control");
+    const env = [
+      ["Development", "Build and change workflows, agents and templates. Synthetic or masked data only.", "Builders, developers"],
+      ["Staging", "Sandbox scenarios and user testing on a production-like copy; load tests and model upgrades.", "Testers, process owners"],
+      ["Production", "Live letters for 600 users. Changes arrive only as approved packages.", "All users"],
+    ];
+    env.forEach((e, i) => {
+      const x = MX + i * 4.25;
+      s.addShape(pres.shapes.RECTANGLE, { x, y: 1.75, w: 3.7, h: 1.85, fill: { color: i === 2 ? BLUE : TINT }, line: { color: i === 2 ? BLUE : HEX.line } });
+      s.addText([{ text: e[0], options: { bold: true, fontSize: 15, color: i === 2 ? WHITE : INK, breakLine: true } }, { text: e[1], options: { fontSize: 11, color: i === 2 ? "DCE6FF" : GREY, breakLine: true } }, { text: "Users: " + e[2], options: { fontSize: 10.5, bold: true, color: i === 2 ? WHITE : DEEP } }],
+        { x: x + 0.2, y: 1.85, w: 3.3, h: 1.65, margin: 0, valign: "top", isTextBox: true });
+      if (i < 2) { arrow(s, x + 3.72, 2.67, x + 4.23, 2.67, BLUE, 2); }
+    });
+    s.addText("approve", { x: MX + 3.68, y: 2.3, w: 0.6, h: 0.25, fontSize: 8.5, color: DEEP, bold: true, margin: 0, align: "center", isTextBox: true });
+    s.addText("approve", { x: MX + 7.93, y: 2.3, w: 0.6, h: 0.25, fontSize: 8.5, color: DEEP, bold: true, margin: 0, align: "center", isTextBox: true });
+    const rows = [
+      ["Question from the call", "How it works"],
+      ["How do I move what we taught the system from development to production?", "What Lira “learns” is configuration: workflows, agent playbooks, prompts, letter templates, rules and knowledge sources. A tested version is exported as one signed package and imported into the next environment. No code is deployed."],
+      ["How do we stop someone deploying the wrong thing by accident?", "Promotion needs a named approver (maker-checker), as in the demo’s Governance approval. Production accepts only packages that passed staging. Every promotion is in the audit trail."],
+      ["What if something wrong reaches production?", "Roll back to the previous version in one step. Letters already under way keep the version they started on."],
+      ["Do developers and testers need production licences?", "No. Non-production environments are priced as their own lines, not by the number of people who use them."],
+    ];
+    table(s, rows, MX, 3.85, CW, [4.1, 8.03], { fs: 10.5, rowH: 0.5 });
+    level(s, W - MX - lvW("X"), 6.62, "X", "Separate dev/staging/prod with package export/import between environments: the product today runs sandbox + live in one environment (versions, approval). Confirm the export/import mechanism and its effort with the tech team.");
+  }
+
+  // HA and BCP
+  {
+    const s = content("04  Technical  ·  Availability and continuity", "High availability inside Singapore across three zones, with a disaster-recovery choice for PwC to make", "HA and BCP");
+    const cards = [
+      ["LuServer", "High availability (all options)", ["Every tier has at least two members, spread over Azure availability zones in Singapore", "Losing a server or a whole zone does not stop the service", "Target: 99.9% a month in production"]],
+      ["LuDatabaseBackup", "Backups", ["Database: continuous log backup, point-in-time restore for 35 days", "Documents: versioned, soft-delete, immutable copies", "Restore tested monthly in staging"]],
+      ["LuLifeBuoy", "Disaster recovery: PwC chooses", ["A: second copy in Azure East Asia (Hong Kong), only if PwC allows data outside Singapore", "B: standby in PwC’s own Singapore data centre", "C: rebuild in Singapore from backups (longer recovery)"]],
+      ["LuTarget", "Recovery targets", ["Zone failure: no data lost, service continues", "Regional disaster: RPO 15 minutes, RTO 4 hours (options A or B)", "Runbook rehearsed every quarter"]],
+    ];
+    for (let i = 0; i < 4; i++) {
+      const c = i % 2, r = Math.floor(i / 2);
+      await card(s, MX + c * 6.18, 1.72 + r * 2.15, 5.95, 2.0, { icon: cards[i][0], iconInline: true, title: cards[i][1], body: cards[i][2], fs: 11.5 });
+    }
+    s.addText([{ text: "Licences for standby  ", options: { bold: true, color: INK } }, { text: "High availability and DR do not need a second licence per user. Standby capacity is a separate, visible line in the commercials.", options: { color: GREY } }],
+      { x: MX, y: 6.12, w: CW - 2.2, h: 0.5, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true });
+    level(s, W - MX - lvW("P"), 6.62, "P", "HA/DR: Azure Southeast Asia has availability zones; its paired region is East Asia (Hong Kong). Confirm standby pricing treatment (no per-user licence; standby line) with the commercial team.");
+  }
+
+  // Updates & maintenance when PwC hosts
+  {
+    const s = content("04  Technical  ·  Updates when PwC hosts", "When PwC hosts, PwC still gets every new release and connector, and decides when to install it", "Maintenance of a self-hosted platform");
+    const steps = [
+      ["Release", "Appinventiv publishes a signed release: new features, connectors, fixes and release notes"],
+      ["Deliver", "Images are copied to PwC’s container registry, after PwC’s own security scan"],
+      ["Stage", "PwC (or Appinventiv, with time-limited access) installs it in staging and runs the regression scenarios"],
+      ["Approve", "PwC’s change board approves; installed in production in PwC’s window, with rollback ready"],
+    ];
+    steps.forEach((st, i) => {
+      const x = MX + i * 3.08;
+      s.addShape(pres.shapes.RECTANGLE, { x, y: 1.75, w: 2.9, h: 1.9, fill: { color: i === 3 ? BLUE : TINT }, line: { color: i === 3 ? BLUE : TINT } });
+      s.addText([{ text: (i + 1) + "  " + st[0], options: { bold: true, fontSize: 15, color: i === 3 ? WHITE : INK, breakLine: true } }, { text: st[1], options: { fontSize: 11, color: i === 3 ? "DCE6FF" : GREY } }],
+        { x: x + 0.18, y: 1.85, w: 2.55, h: 1.7, margin: 0, valign: "top", isTextBox: true });
+    });
+    const rows = [
+      ["Item", "Commitment"],
+      ["Feature releases", "Every quarter, with release notes and an upgrade guide"],
+      ["Security patches", "Monthly; critical fixes within 72 hours"],
+      ["Supported versions", "Current and previous release (N and N-1), so PwC is never forced to upgrade at short notice"],
+      ["New connectors", "Included in the subscription; a connector built for PwC alone is a change request"],
+      ["Who installs", "PwC IT, or Appinventiv under PwC’s change control; included in yearly maintenance"],
+      ["Example from the call", "PwC installs on 1 January 2027. Features released on 4 April arrive in the next upgrade PwC schedules"],
+    ];
+    table(s, rows, MX, 3.9, CW, [2.8, 9.33], { fs: 10.5, rowH: 0.37 });
+    level(s, W - MX - lvW("X"), 6.62, "X", "Self-hosted update model (quarterly releases, N/N-1 support, 72 h critical fixes, delivery via client registry): confirm cadence and support window with the product team.");
+  }
+
+  // Security clearance pack
+  {
+    const s = content("04  Technical  ·  Security clearance", "For PwC’s security clearance, we will provide a documented pack for the option PwC chooses", "Security clearance before work starts");
+    const items = [
+      ["LuNetwork", "Architecture and data flow", "Diagrams for the chosen option: components, network zones, ports, and every data flow with its encryption"],
+      ["LuMapPin", "Data residency statement", "Where each kind of data is processed and stored, retention periods, and deletion on exit"],
+      ["LuShieldCheck", "Security controls matrix", "Identity, access, encryption, keys, logging and monitoring, mapped to ISO 27001 Annex A and SOC 2 criteria"],
+      ["LuBrainCircuit", "AI governance", "Model used and where it runs, no training on PwC data, guardrails, prompt-injection defences, AI logging"],
+      ["LuBug", "Testing evidence", "Latest penetration test summary, vulnerability management, and support for PwC’s own VAPT"],
+      ["LuKeyRound", "Access and support", "Who at Appinventiv can access what, how access is granted (PIM), and how sessions are recorded"],
+      ["LuSiren", "Incident and continuity", "Incident response and breach notification under PDPA, BCP and DR plan, test results"],
+      ["LuFileText", "Contracts", "Data processing agreement, subprocessors (Microsoft Azure), exit and data return plan"],
+    ];
+    for (let i = 0; i < items.length; i++) {
+      const c = i % 2, r = Math.floor(i / 2);
+      await card(s, MX + c * 6.18, 1.68 + r * 1.2, 5.95, 1.08, { icon: items[i][0], iconInline: true, title: items[i][1], body: items[i][2], fs: 10.5, tfs: 12.5, flat: true });
+    }
+    note("Security clearance pack: confirm which documents exist today (pen-test report, SOC 2/ISO certificates or only control mappings, DPA template, subprocessor list). The architecture document maps controls to SOC 2 but does not state certification: do not claim certification.");
+  }
+
+  {
+    const s = content("04  Technical  ·  Reference design", "The reference design behind all three options: the same building blocks, run by Appinventiv or by PwC");
+    const rows = [
+      ["Building block", "Option 1: we host", "Option 2: we host, data in PwC", "Option 3: PwC hosts"],
+      ["Network zones, edge and firewalls", "Our dedicated environment", "Our environment, private link to PwC", "PwC’s Azure"],
+      ["Application, workers and workflow engine", "Our environment", "Our environment", "PwC’s Azure"],
+      ["Private AI model on H100 GPUs", "Our environment", "Our environment", "PwC’s Azure"],
+      ["Database, documents, vectors and audit log", "Our environment", "PwC’s Azure", "PwC’s Azure"],
+      ["Security controls, DR and operations", "Run by Appinventiv", "Shared: we run the platform, PwC its data stores", "Run by PwC IT, supported by Appinventiv"],
+    ];
+    table(s, rows, MX, 1.72, CW, [3.53, 2.8, 3.0, 2.8], { fs: 11.5, rowH: 0.5 });
+    s.addText("The following slides describe the reference design as written for a deployment inside PwC (sizing, servers, AI model hosting, network, security, DR, operations and bill of materials). Where they say “PwC’s network” or “PwC’s hardware”, read the hosting environment of the option chosen.", { x: MX, y: 5.0, w: CW, h: 0.9, fontSize: 12, color: GREY, margin: 0, valign: "top", isTextBox: true });
+  }
+
 
   // Architecture
   {
@@ -1246,7 +1639,7 @@ async function build() {
       "The database and the AI model can be reached only from the application zone; the data and AI zones have no internet access.",
       "Agents call the same API as people, so they pass the same permission and audit checks.",
       "Every tier has at least two members: losing one server does not stop the service.",
-      "The same architecture runs in PwC’s data centre (Model A) or in a dedicated Singapore environment (Model B).",
+      "The same architecture runs in PwC’s Azure (option 3) or in Appinventiv’s dedicated Singapore environment (options 1 and 2).",
     ];
     s.addText([{ text: "Design points", options: { bold: true, fontSize: 14, color: WHITE, breakLine: true } }].concat(pts.map((t, j) => ({ text: t, options: { bullet: { indent: 12 }, breakLine: j < pts.length - 1, paraSpaceBefore: 7 } }))),
       { x: 9.38, y: 1.85, w: 3.15, h: 4.85, fontSize: 11, color: "DCE6FF", margin: 0, valign: "top", isTextBox: true });
@@ -1430,7 +1823,7 @@ async function build() {
       ["Load test", "Before go-live and after each major release", "Built-in load test plus an AI test at 60 concurrent requests"],
     ];
     table(s, rows, MX, 1.72, CW, [2.1, 4.2, 5.83], { fs: 10.5, rowH: 0.5 });
-    s.addText([{ text: "Support model  ", options: { bold: true, color: INK } }, { text: "PwC’s IT team runs the infrastructure in Model A (level 1). Appinventiv supports the application and the AI model (levels 2 and 3), with remote access through the bastion only when PwC grants it. In Model B, Appinventiv runs all levels.", options: { color: GREY } }],
+    s.addText([{ text: "Support model  ", options: { bold: true, color: INK } }, { text: "PwC’s IT team runs the infrastructure when PwC hosts (level 1). Appinventiv supports the application and the AI model (levels 2 and 3), with remote access through the bastion only when PwC grants it. In When Appinventiv hosts (options 1 and 2), Appinventiv runs all levels.", options: { color: GREY } }],
       { x: MX, y: 5.95, w: CW, h: 0.75, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true });
   }
 
@@ -1451,7 +1844,7 @@ async function build() {
       ["UAT and development", "3 VMs, 1 GPU server (4 × H100)", "—", "3 VMs, 1 GPU server"],
     ];
     table(s, rows, MX, 1.72, 7.6, [3.6, 1.6, 0.8, 1.6], { fs: 10.5, rowH: 0.42 });
-    s.addText("With the UAT GPU server, the total is 16 H100 GPUs. In Model B these are provided within the subscription.", { x: MX, y: 6.4, w: 7.6, h: 0.35, fontSize: 10.5, italic: true, color: HEX.mute, margin: 0, isTextBox: true });
+    s.addText("With the UAT GPU server, the total is 16 H100 GPUs. When Appinventiv hosts (options 1 and 2), these are provided within its fee.", { x: MX, y: 6.4, w: 7.6, h: 0.35, fontSize: 10.5, italic: true, color: HEX.mute, margin: 0, isTextBox: true });
     const od = ["Hosting: PwC data centres, or a private cloud with GPUs in Singapore", "GPUs: H100 as sized, or L40S for a lower start at about half the AI throughput", "Orchestration: Docker Compose per server, or PwC’s Kubernetes", "Identity provider: Entra ID, Okta or ADFS", "Key management: existing HSM, or HashiCorp Vault", "DR site location; whether RTO 4 h and RPO 15 min meet PwC’s continuity policy", "Retention of AI prompts and responses: 90 days proposed", "Load-test results before GPUs are ordered"];
     s.addShape(pres.shapes.RECTANGLE, { x: 8.5, y: 1.72, w: 4.23, h: 5.05, fill: { color: TINT }, line: { color: TINT } });
     s.addText([{ text: "Decisions for PwC (in discovery)", options: { bold: true, fontSize: 13, color: INK, breakLine: true } }].concat(od.map((t, j) => ({ text: t, options: { bullet: { code: "2610" }, breakLine: j < od.length - 1, paraSpaceBefore: 5 } }))),
@@ -1510,7 +1903,7 @@ async function build() {
       { text: "From PwC", options: { bold: true, fontSize: 14, color: WHITE, breakLine: true, paraSpaceBefore: 14 } },
       { text: "Tax, Risk and IT owners for each workshop; sample (masked) letters; access to test mailbox and DMS", options: { bullet: { indent: 12 }, paraSpaceBefore: 8 } },
     ], { x: 8.55, y: 1.88, w: 3.95, h: 4.45, fontSize: 11.5, color: "DCE6FF", margin: 0, valign: "top", isTextBox: true });
-    s.addText("Discovery is a priced line item in both commercial models (section 07).", { x: MX, y: 6.25, w: 7.4, h: 0.3, fontSize: 11, italic: true, color: DEEP, margin: 0, isTextBox: true });
+    s.addText("Discovery is a priced line item in all three hosting options (section 07).", { x: MX, y: 6.25, w: 7.4, h: 0.3, fontSize: 11, italic: true, color: DEEP, margin: 0, isTextBox: true });
   }
 
   {
@@ -1548,8 +1941,8 @@ async function build() {
       ["Workflow, rules, roles and agent configuration", Cc, Cc, I, "A / R"],
       ["Tax content: reply templates, YA parameters, positions", "A / R", Cc, I, Cc],
       ["Integrations: mailbox, DMS, SSO, Teams", I, I, "A", "R"],
-      ["Infrastructure and hosting (Model A, PwC-hosted)", I, I, "A / R", Cc],
-      ["Infrastructure and hosting (Model B, SaaS)", I, I, Cc, "A / R"],
+      ["Infrastructure and hosting (option 3, PwC hosts)", I, I, "A / R", Cc],
+      ["Infrastructure and hosting (options 1 and 2, Appinventiv hosts)", I, I, Cc, "A / R"],
       ["Platform and AI model: releases, fixes, patches", I, I, I, "A / R"],
       ["Data migration: extracts and reconciliation sign-off", "A", Cc, "R", "R"],
       ["Security review and VAPT", I, Cc, "A", "R"],
@@ -1568,7 +1961,7 @@ async function build() {
       ["LuWorkflow", "Configuration", "Workflows, agents, rules, roles and letter types, set up for PwC"],
       ["LuPlug", "Integration", "Mailbox, DMS, SSO, Teams and other systems PwC chooses"],
       ["LuDatabase", "Data migration", "7 years of compliance records, reconciled and signed off"],
-      ["LuServer", "Hosting and operations", "PwC-hosted support, or the full SaaS service under Model B"],
+      ["LuServer", "Hosting and operations", "Support when PwC hosts, or the full hosted service in options 1 and 2"],
       ["LuShieldCheck", "Security", "Security controls, VAPT support and audit evidence"],
       ["LuGraduationCap", "Adoption", "Training, change management, pilot and hypercare"],
       ["LuLifeBuoy", "Support", "Application and AI model support (levels 2 and 3) with agreed SLAs"],
@@ -1583,7 +1976,7 @@ async function build() {
   {
     const s = content("05  Delivery  ·  Support", "Support model: tiered support with defined response and resolution times (to be completed)");
     const tiers = [
-      ["L1", "PwC service desk and IT", "Access requests, how-to questions and the infrastructure (Model A); logs tickets"],
+      ["L1", "PwC service desk and IT", "Access requests, how-to questions and the infrastructure (option 3); logs tickets"],
       ["L2", "Appinventiv application support", "Configuration issues, workflow and agent behaviour, integrations, data fixes"],
       ["L3", "Appinventiv platform engineering", "Platform defects, AI model issues, releases and security patches; remote access only through the bastion when PwC grants it"],
     ];
@@ -1601,10 +1994,10 @@ async function build() {
       ["P4 Low", "Question or cosmetic issue", "[ ] days", "Next release"],
     ];
     table(s, rows, 6.65, 1.75, 6.08, [1.3, 2.6, 0.95, 1.23], { fs: 10.5, rowH: 0.5 });
-    const extra = [["Availability", "[ ]% monthly (Model B); hours of cover [ ]"], ["Releases", "[ ] per year, with notes and a test window"], ["Reviews", "Monthly service report; quarterly review"]];
+    const extra = [["Availability", "[ ]% monthly (options 1 and 2); hours of cover [ ]"], ["Releases", "[ ] per year, with notes and a test window"], ["Reviews", "Monthly service report; quarterly review"]];
     extra.forEach((e, i) => s.addText([{ text: e[0], options: { bold: true, color: INK, breakLine: true } }, { text: e[1], options: { color: GREY } }],
       { shape: pres.shapes.RECTANGLE, x: 6.65 + i * 2.06, y: 4.55, w: 1.96, h: 1.0, fill: { color: TINT }, line: { color: TINT }, fontSize: 10.5, margin: 6, valign: "top", isTextBox: true }));
-    s.addText("Support tiers and hours apply to both commercial models; Model A infrastructure support stays with PwC IT.", { x: MX, y: 6.55, w: CW, h: 0.3, fontSize: 10, italic: true, color: HEX.mute, margin: 0, isTextBox: true });
+    s.addText("Support tiers and hours apply to all three options; when PwC hosts, infrastructure support stays with PwC IT.", { x: MX, y: 6.55, w: CW, h: 0.3, fontSize: 10, italic: true, color: HEX.mute, margin: 0, isTextBox: true });
   }
 
   {
@@ -1613,7 +2006,7 @@ async function build() {
       ["Risk", "Mitigation", "Owner"],
       ["AI drafts are wrong or incomplete", "Placeholders, completeness check and mandatory human gates; Quality and Risk sampling", "Appinventiv · PwC Risk"],
       ["Confidential data crosses a Chinese wall", "Department and engagement scope, access-aware retrieval, audit of access; tested in UAT", "Appinventiv · PwC Risk"],
-      ["Data residency or model hosting not acceptable", "Private model inside PwC’s network; no internet access from the AI zone; Singapore region for SaaS", "Appinventiv · PwC IT"],
+      ["Data residency or model hosting not acceptable", "Private model inside PwC’s network; no internet access from the AI zone; Singapore region when Appinventiv hosts", "Appinventiv · PwC IT"],
       ["Migration quality (7 years of records)", "Profiling in discovery; reconciliation counts and samples signed off by PwC", "Appinventiv · PwC Tax"],
       ["Low adoption by teams", "Pilot department, champions, training, tray in daily use, management dashboards", "PwC Tax · Appinventiv"],
       ["Proposed items turn out to need build", "Resolved in discovery with price impact agreed before build", "Appinventiv"],
@@ -1726,11 +2119,11 @@ async function build() {
     const rows = [
       ["Cost element (600 users, 5 years)", "A  Workflow platform + build", "B  Microsoft stack + build", "C  Tax technology suite", { text: "D  Lira Unity", options: { fill: { color: BLUE } } }],
       ["Platform licences", "Per user; enterprise quote required", "Power Apps / Copilot per user; e.g. Microsoft 365 Copilot about USD 30 per user per month", "Per seat; quote required", D("[  ] (section 07)")],
-      ["AI usage", "Usage-based AI since 2026 (e.g. ServiceNow); 20–30% uplift reported", "Copilot Studio credits: USD 200 per 25,000 per month; grows with volume", "Add-on AI licences", D("No per-use charge (Model A); allowance (Model B)")],
+      ["AI usage", "Usage-based AI since 2026 (e.g. ServiceNow); 20–30% uplift reported", "Copilot Studio credits: USD 200 per 25,000 per month; grows with volume", "Add-on AI licences", D("No per-use charge in any option: same price for any model")],
       ["Building the IRAS flow, portal and AI drafting", "Large custom build", "Large custom build", "Not possible in the product", D("Configuration, included in implementation")],
       ["Integrations and 7-year migration", "Project cost", "Project cost", "Not covered", D("[  ] (section 07)")],
       ["Keeping it running each year", "Platform team; custom code retested on each upgrade", "Several product owners; upkeep of flows and apps", "Vendor-maintained", D("Annual support; PwC admins make changes")],
-      ["Infrastructure", "Included in cloud subscription", "Included in cloud subscription", "Included in subscription", D("GPU servers (Model A, see section 04) or included (Model B)")],
+      ["Infrastructure", "Included in cloud subscription", "Included in cloud subscription", "Included in subscription", D("GPUs on PwC’s Azure (option 3) or included (options 1 and 2)")],
       [{ text: "Indicative five-year total", options: { bold: true, color: WHITE, fill: { color: INK } } },
         { text: "Licences + AI + build + team: quote required", options: { color: WHITE, fill: { color: INK } } },
         { text: "Licences + credits + build: quote required", options: { color: WHITE, fill: { color: INK } } },
@@ -1790,80 +2183,88 @@ async function build() {
 
   // ======================= 07 COMMERCIALS =======================
   section("07 Commercials");
-  divider("07", "Commercial framework", "Two delivery models, PwC-hosted and SaaS. Figures are left blank for completion.");
+  divider("07", "Commercial framework", "Three hosting options, each priced for three consecutive years, plus optional items and the change-request rate.");
 
   {
-    const s = content("07  Commercials", "Two commercial models: PwC hosts the platform, or we run it for PwC as a service", "PwC-hosted and SaaS models");
+    const s = content("07  Commercials", "Each hosting option is priced for three consecutive years, on the same structure, so PwC can compare like with like", "PwC email: commercials");
     const rows = [
-      ["Dimension", "Model A: PwC-hosted", "Model B: SaaS (managed by us)"],
-      ["Where it runs", "PwC’s cloud tenancy or data centre (on-prem / VPC)", "Dedicated single-tenant environment in a Singapore region"],
-      ["Infrastructure cost", "Borne by PwC", "Included in subscription"],
-      ["AI model hosting", "Inside PwC’s network (Lira LLM or open-source model)", "Private instance in the dedicated environment"],
-      ["Upgrades and patches", "Delivered by us; deployed in PwC change windows", "Applied by us with release notes and notice"],
-      ["Security operations", "PwC SOC with our L3 support", "Our operations team, reporting to PwC"],
-      ["Licensing basis", "Perpetual or term licence for 600 named users", "Per user per month (600 users), annual commitment"],
-      ["Cost profile", "Higher up-front (CapEx) and annual support", "Predictable OpEx"],
-      ["Time to go-live", "[__] weeks (depends on PwC infrastructure)", "[__] weeks"],
-      ["Exit and data return", "Data stays with PwC", "Full export in open formats; certified deletion"],
+      ["Cost line", "What it covers", "Option 1: we host", "Option 2: we host, data in PwC", "Option 3: PwC hosts"],
+      ["One-time set-up (year 1)", "Discovery, configuration of the IRAS process and agents, integrations, migration, training", "Included", "Included, plus private-link set-up", "Included, plus installation in PwC’s Azure"],
+      ["Platform subscription (yearly)", "Lira Unity for 600 users in three environments; all new releases and standard connectors", "Included", "Included", "Included"],
+      ["Hosting and AI infrastructure (yearly)", "Servers, GPUs and storage for the three environments", "In our fee", "Platform in our fee; data stores on PwC’s Azure bill", "On PwC’s Azure bill (sizing in section 04)"],
+      ["Yearly maintenance and support", "Level 2 and 3 support, patches, upgrades, monitoring, agreed response times", "Included", "Included", "Included, installed in PwC’s windows"],
+      ["Professional services for enhancements (yearly)", "A bank of hours for new workflows, agents and changes; unused hours roll over within the year", "Optional bank", "Optional bank", "Optional bank"],
+      ["Change requests", "Work beyond the bank, at a fixed hourly rate", "Same rate", "Same rate", "Same rate"],
     ];
-    table(s, rows, MX, 1.72, CW, [2.6, 4.77, 4.76], { fs: 11, rowH: 0.42 });
-    note("Commercial model structure (hosting regions, licence basis, responsibilities) to be confirmed before submission.");
-    s.addText("Our price is the same whichever AI model PwC chooses (Lira LLM or an open-source model): the set-up effort is the same.", { x: MX, y: 6.25, w: CW, h: 0.35, fontSize: 11.5, bold: true, color: DEEP, margin: 0, isTextBox: true });
+    table(s, rows, MX, 1.62, CW, [2.6, 3.98, 1.85, 1.85, 1.85], { fs: 10.5, rowH: 0.55 });
+    s.addText("Our price does not change with the AI model PwC chooses (Lira LLM or an open-source model): the set-up effort is the same.", { x: MX, y: 5.75, w: CW, h: 0.35, fontSize: 11.5, bold: true, color: DEEP, margin: 0, isTextBox: true });
+    s.addText("The next three slides give the three-year figures for each option. Optional items and the change-request rate follow them.", { x: MX, y: 6.15, w: CW, h: 0.35, fontSize: 11, color: GREY, margin: 0, isTextBox: true });
+  }
+
+  const B = "[  ]";
+  const yearTable = (s, extraOne, hosting) => {
+    const bold = (t) => ({ text: t, options: { bold: true, color: INK } });
+    const rows = [
+      ["#", "Component", "Basis", "Year 1", "Year 2", "Year 3", "3-year total"],
+      ["1", "Discovery: configuration design, sign-off of proposed items", "Fixed fee", B, "—", "—", B],
+      ["2", "Implementation: IRAS process, agents, rules, roles, in 3 environments", "Fixed fee", B, "—", "—", B],
+      ["3", "Integrations: IRAS mailbox, SharePoint, staff SQL database, Entra ID SSO", "Fixed fee", B, "—", "—", B],
+      ["4", "Data migration (7 years of compliance records)", "Fixed fee", B, "—", "—", B],
+      ["5", extraOne, "Fixed fee", B, "—", "—", B],
+      ["6", "Training and handover", "Fixed fee", B, "—", "—", B],
+      ["", bold("One-time subtotal"), "", bold(B), "—", "—", bold(B)],
+      ["7", "Platform subscription: dev, staging and production", "Per year", B, B, B, B],
+      ["8", hosting[0], hosting[1], hosting[2], hosting[2], hosting[2], hosting[2]],
+      ["9", "Yearly maintenance and support", "Per year", B, B, B, B],
+      ["10", "Professional services bank for enhancements: [  ] hours a year", "Per year", B, B, B, B],
+      ["", bold("Recurring subtotal"), "", bold(B), bold(B), bold(B), bold(B)],
+      ["", bold("Total"), "", bold(B), bold(B), bold(B), bold(B)],
+    ];
+    table(s, rows, MX, 1.62, CW, [0.45, 5.0, 1.55, 1.25, 1.25, 1.25, 1.38], { fs: 10.5, rowH: 0.31 });
+    s.addText([{ text: "Change requests beyond the bank: ", options: { bold: true, color: INK } }, { text: "SGD [  ] per hour, or SGD [  ] per day. Prices in SGD, excluding GST.", options: { color: GREY } }],
+      { x: MX, y: 6.15, w: CW, h: 0.3, fontSize: 11, margin: 0, isTextBox: true });
+  };
+  {
+    const s = content("07  Commercials  ·  Option 1", "Option 1, Appinventiv hosts (platform as a service): three-year cost", "Cost of option 1 over 3 years");
+    yearTable(s, "Dedicated PwC environment in Singapore: set-up and private connection", ["Hosting and AI infrastructure, 3 environments", "Per year", B]);
+  }
+  {
+    const s = content("07  Commercials  ·  Option 2", "Option 2, Appinventiv hosts with PwC’s data in PwC’s Azure: three-year cost", "Cost of option 2 over 3 years");
+    yearTable(s, "Private Link and PwC-side data stores: set-up and hardening", ["Hosting of the platform and AI model, 3 environments", "Per year", B]);
+    s.addText("PwC also pays its own Azure bill for the data stores in its tenant (database, documents, logs).", { x: MX, y: 6.45, w: CW, h: 0.3, fontSize: 10.5, italic: true, color: GREY, margin: 0, isTextBox: true });
+  }
+  {
+    const s = content("07  Commercials  ·  Option 3", "Option 3, PwC hosts in its own Azure: three-year cost", "Cost of option 3 over 3 years");
+    yearTable(s, "Installation and hardening in PwC’s Azure, 3 environments", ["Hosting and infrastructure: PwC’s Azure, sized in section 04", "PwC-borne", "PwC"]);
   }
 
   {
-    const s = content("07  Commercials  ·  Model A", "Model A: PwC-hosted, pricing template", "Commercial model 1");
+    const s = content("07  Commercials  ·  Optional items", "Optional items PwC can add to any option, priced separately", "Optional items");
     const rows = [
-      ["#", "Component", "Basis", "Qty", "Unit price (SGD)", "Total (SGD)"],
-      ["A0", "Discovery phase: configuration design and confirmation of proposed items", "Fixed fee, [  ] weeks", "1", "[  ]", "[  ]"],
-      ["A1", "Lira Unity platform licence", "Named users", "600", "[  ]", "[  ]"],
-      ["A2", "AI model deployment: Lira LLM or an open-source model (same price)", "Per environment", "[  ]", "[  ]", "[  ]"],
-      ["A3", "Implementation and configuration (workflows, agents, rules, roles)", "Fixed fee", "1", "[  ]", "[  ]"],
-      ["A4", "Integrations (IRAS mailbox, DMS, SSO, others)", "Per integration", "[  ]", "[  ]", "[  ]"],
-      ["A5", "Data migration (7 years, compliance data)", "Fixed fee", "1", "[  ]", "[  ]"],
-      ["A6", "Training and change management", "Per session / train-the-trainer", "[  ]", "[  ]", "[  ]"],
-      ["", { text: "One-time total", options: { bold: true, color: INK } }, "", "", "", { text: "[  ]", options: { bold: true, color: INK } }],
-      ["A7", "Annual support and maintenance", "% of licence per year", "[  ]%", "", "[  ]"],
-      ["A8", "Model updates and agent tuning", "Per year", "1", "[  ]", "[  ]"],
-      ["", { text: "Recurring total (per year)", options: { bold: true, color: INK } }, "", "", "", { text: "[  ]", options: { bold: true, color: INK } }],
-      ["", { text: "Infrastructure (PwC-borne; see bill of materials, section 04)", options: { italic: true } }, "Compute, GPU, storage", "", "", "[ for information ]"],
+      ["Item", "What PwC gets", "Effort", "Price (SGD)"],
+      ["Mobile app", "A thin mobile app on Lira’s APIs for partners on the move: tray, case view, approve or send back, notifications. Same security and SSO; can be distributed through PwC’s device management", "About 10 to 15 working days, during configuration", "[  ]"],
+      ["Additional agents", "A new agent configured in Agent Studio for another letter type or task (for example NOA objections, stamp duty, GST), tested in the sandbox and approved", "Per agent", "[  ] per agent"],
+      ["Custom agents", "An agent that needs new tools, a new connector or custom logic beyond configuration", "Scoped per request", "From the hours bank or at the change-request rate"],
+      ["PwC presentation layer", "A PwC-branded front end over Lira’s APIs (beyond theme and logo), for example for PwC’s own clients", "Scoped per request", "[  ]"],
+      ["Disaster-recovery standby", "Second copy of production (Azure East Asia or PwC’s data centre), with quarterly failover tests", "Per year", "[  ]"],
+      ["Additional environment", "For example a separate training or performance-test environment", "Per year", "[  ]"],
     ];
-    table(s, rows, MX, 1.72, CW, [0.55, 5.3, 2.35, 0.9, 1.53, 1.5], { fs: 11, rowH: 0.35 });
-    s.addText("Payment milestones: [  ]% on signing  ·  [  ]% on discovery sign-off  ·  [  ]% on UAT sign-off  ·  [  ]% on go-live  ·  support billed annually in advance", { x: MX, y: 6.5, w: CW, h: 0.3, fontSize: 11, color: GREY, margin: 0, isTextBox: true });
+    table(s, rows, MX, 1.62, CW, [2.3, 6.13, 2.2, 1.5], { fs: 10.5, rowH: 0.62 });
+    s.addText("Branding (PwC logo, colours and theme) is included: company admins change it themselves.", { x: MX, y: 6.2, w: CW, h: 0.3, fontSize: 11, color: GREY, margin: 0, isTextBox: true });
+    note("Mobile app effort (10–15 days) is what was said on the call; confirm scope (tray, case view, approve, notifications) and price. Optional item prices and the CR rate are blank for the commercial team.");
   }
 
   {
-    const s = content("07  Commercials  ·  Model B", "Model B: SaaS, pricing template", "Commercial model 2");
-    const rows = [
-      ["#", "Component", "Basis", "Qty", "Unit price (SGD)", "Total per year (SGD)"],
-      ["B1", "Lira Unity subscription", "Per user per month", "600", "[  ]", "[  ]"],
-      ["B2", "Platform and hosting fee (dedicated tenant, Singapore region)", "Per year", "1", "[  ]", "[  ]"],
-      ["B3", "AI usage allowance (tokens / agent runs, any model)", "Included up to [  ] per month", "", "", "Included"],
-      ["B4", "Usage above allowance", "Per [  ] tokens or runs", "As used", "[  ]", "[  ]"],
-      ["B5", "Storage above [  ] TB", "Per TB per month", "As used", "[  ]", "[  ]"],
-      ["", { text: "Recurring total (per year)", options: { bold: true, color: INK } }, "", "", "", { text: "[  ]", options: { bold: true, color: INK } }],
-      ["B0", "Discovery phase: configuration design and confirmation of proposed items", "Fixed fee, [  ] weeks", "1", "[  ]", "[  ]"],
-      ["B6", "Onboarding: implementation and configuration", "One-time", "1", "[  ]", "[  ]"],
-      ["B7", "Data migration (7 years, compliance data)", "One-time", "1", "[  ]", "[  ]"],
-      ["B8", "Integrations and training", "One-time", "1", "[  ]", "[  ]"],
-      ["", { text: "One-time total", options: { bold: true, color: INK } }, "", "", "", { text: "[  ]", options: { bold: true, color: INK } }],
-    ];
-    table(s, rows, MX, 1.72, CW, [0.55, 5.3, 2.35, 0.9, 1.53, 1.5], { fs: 11, rowH: 0.35 });
-    const tiers = [["Standard support", "Business hours SGT, P1 response [  ] h"], ["Premium support", "24×7 for P1, named manager, [  ]% uptime SLA"], ["Term options", "[  ]-year term; volume bands for > 600 users"]];
-    tiers.forEach((t, i) => s.addText([{ text: t[0], options: { bold: true, color: INK, breakLine: true } }, { text: t[1], options: { color: GREY } }],
-      { shape: pres.shapes.RECTANGLE, x: MX + i * 4.1, y: 6.33, w: 3.93, h: 0.56, fill: { color: TINT }, line: { color: TINT }, fontSize: 11, margin: 7, valign: "middle", isTextBox: true }));
-  }
-
-  {
-    const s = content("07  Commercials", "Inclusions and exclusions (both models unless stated)");
+    const s = content("07  Commercials", "Inclusions and exclusions (all options unless stated)");
     const inc = [
       "Discovery phase ([  ] weeks): workshops, configuration specification, resolution of every proposed item",
       "Lira Unity platform for 600 named PwC users; unlimited client contacts for approvals",
       "IRAS letter response workflow, configured for PwC roles, approvals and SLAs",
-      "Three agents: Letter Intake, DMS Filing, Deadline Watch; plus Completeness Check",
+      "Agents: letter intake, response drafting, filing and deadline watch",
       "RBAC set-up: departments, access roles, staff roles, Chinese-wall configuration",
-      "Integrations: central IRAS mailbox, DMS (Nextcloud or SharePoint), SSO",
-      "Client approval page with OTP; PwC-branded notifications",
+      "Three environments: development, staging and production",
+      "Integrations: central IRAS mailbox, SharePoint, staff SQL database, Entra ID SSO",
+      "Client approval by email, private page or Teams; PwC-branded notifications",
       "Migration of 7 years of compliance data (~4,000 active records)",
       "UAT support, train-the-trainer, admin training and documentation",
       "Hypercare for [  ] weeks after go-live",
@@ -1871,10 +2272,10 @@ async function build() {
     ];
     const exc = [
       "Advisory data migration and advisory workflows",
-      "Infrastructure, GPU and licences for third-party software (Model A)",
+      "PwC’s Azure infrastructure and GPUs (option 3) and PwC-side data stores (option 2)",
       "Direct electronic filing to IRAS (submission stays manual on myTax Portal)",
       "E-signature licences (DocuSign, Adobe Sign); Singpass onboarding",
-      "Integrations beyond those listed; custom connectors",
+      "Integrations beyond those listed; custom connectors; the optional items",
       "Data cleansing beyond agreed rules; manual data entry",
       "Tax content: rates, rules and positions stay PwC’s responsibility",
       "Changes to PwC systems needed for integration",
@@ -1911,13 +2312,90 @@ async function build() {
     }
   }
 
-  // ======================= 08 NEXT STEPS =======================
-  section("08 Next steps");
+  // ======================= 08 YOUR QUESTIONS =======================
+  section("08 Your questions answered");
+  divider("08", "Your questions answered", "Every question from our last session and from your email, with the answer and where it is shown in this document.");
+  const qaLv = (k) => ({ text: LEVELS[k].long, options: { bold: true, color: k === "X" ? "B98900" : (k === "P" ? BLUE : GREEN), fontSize: 9.5 } });
+  const qa = (kick, title, rows, fs = 11) => {
+    const s = content("08  Questions  ·  " + kick, title);
+    table(s, [["Your question", "Our answer", "Status"], ...rows.map((r) => [r[0], r[1], qaLv(r[2])])], MX, 1.55, CW, [3.3, 7.38, 1.45], { fs, boldFirst: true, rowH: 0.66 });
+    s.addText("Status: Demonstrated = shown in the recorded demos  ·  Platform capability = part of Lira Unity, configured in discovery  ·  Proposed approach = our design, confirmed in discovery", { x: MX, y: 6.62, w: CW, h: 0.25, fontSize: 9, color: HEX.mute, margin: 0, isTextBox: true });
+    return s;
+  };
+
   {
-    const s = content("08  Next steps", "Next steps: a decision from PwC, then discovery starts. No further demo sessions are needed");
+    const s = content("08  Questions  ·  Your email", "Your email questions, and where this document answers them");
+    const rows = [
+      ["Your request", "Answer in brief", "Where"],
+      ["1. Architecture where Appinventiv hosts (PaaS), with where processing happens and where data resides", "Dedicated single-tenant environment on Azure in Singapore. Processing and data are both there.", "Section 04, option 1"],
+      ["2. Architecture where Appinventiv hosts but data stays in PwC’s environment", "Platform and model run in our environment; PwC’s data stays in PwC’s Azure tenant, reached over Private Link and processed in memory.", "Section 04, option 2"],
+      ["3. Architecture where PwC hosts, with recommended infrastructure", "Everything in PwC’s Azure subscription, with the Azure services and GPU sizes for each environment.", "Section 04, option 3 and infrastructure"],
+      ["Cost of each option for 3 years: subscription, maintenance, professional services, change-request rate", "One three-year table per option, on the same structure.", "Section 07"],
+      ["Optional items: mobile app, added or customised agents", "Priced separately, for any option.", "Section 07, optional items"],
+      ["Three environments: development, staging, production", "Included in every option and in every price.", "Section 04, environments; section 07"],
+    ];
+    table(s, rows, MX, 1.62, CW, [4.6, 5.33, 2.2], { fs: 11, rowH: 0.62 });
+  }
+
+  qa("Configuration", "Setting up and changing workflows", [
+    ["If we have 100 workflows, do we configure each one in Lira?", "No. A department’s usual route (who reviews, who signs, how clients approve) is set once and reused. New letter types reuse it and only add what is different, such as a template or an agent. Common processes also start from the process gallery.", "P"],
+    ["How easy is it to configure? There are many tabs.", "Most work starts with a plain-English description: Lira asks its questions and proposes the flow (shown in the new demo). The tabs are for fine detail. Our team sets the baseline in the first weeks, then PwC’s own staff, even junior ones, make changes through the same approval steps.", "D"],
+    ["What is the first step: upload all our letters for the AI to study?", "Describe the process and give Lira samples: letter types, your response templates and any workflow documents. Lira shows what it understood; once approved, it becomes the process. A process starts on a real letter only when it arrives in the IRAS mailbox.", "D"],
+    ["Can a template tell the agent which letter type it is (CITQ, NOA, stamp duty)?", "Yes. Each letter type has samples and rules; the intake agent classifies each letter. A letter whose type isn’t configured is marked Other and waits for Tax Operations (shown in the new demo).", "D"],
+    ["Who looks after configuration after go-live?", "Three choices: we train PwC’s team, a dedicated Appinventiv specialist, or a PwC hire we train. Changes stay behind maker-checker approval either way.", "P"],
+  ]);
+
+  qa("Letter intake", "How letters are picked up and matched", [
+    ["How does the agent know a new mail has arrived: push or pull?", "Either. The agent can listen in real time or poll on a schedule, for example every 5 seconds in office hours and every 5 minutes or hourly outside them. The schedule is set on the agent (shown in Agent Studio).", "P"],
+    ["If 10 of 20 mails were read, does the next run start from the 11th?", "Yes. Each mail is marked as processed, so it is never picked up twice.", "P"],
+    ["Can we re-read a whole month for reconciliation?", "Yes. A reconciliation run re-reads a date range (for example the 1st to the last day of the month) and reports anything missed, without creating duplicates.", "P"],
+    ["What if the client in the letter isn’t in our system?", "The letter is not processed automatically; it waits for Tax Operations. If PwC wants, a further agent can propose a new client record for approval.", "D"],
+    ["How does it find the client name in the letter?", "Lira reads the PDF in order, top to bottom, header and footer included, so it keeps the context of each field (for example the UEN next to the company name) instead of loose OCR text. The UEN is the matching key.", "P"],
+    ["Are irrelevant mails ignored?", "Yes. Only mails that match the letter types a process covers enter it; the rest are left alone.", "D"],
+  ]);
+
+  qa("People and data", "Staff data, connectors and the user’s own tasks", [
+    ["Our staff database is in SQL. Do we enter joiners and leavers by hand?", "No. Lira connects to the SQL database (or Entra ID through SSO) and keeps people, designations and departments in step. Anyone can still be moved between departments with a click.", "P"],
+    ["Is a connection one table? Can it read views and stored procedures?", "One connection is one database. PwC chooses which tables or views Lira may use, or gives a SQL query, so access can be limited to exactly what a workflow needs. Lira shows the tables it found for PwC to confirm before data flows.", "P"],
+    ["How many connectors are there?", "About 200 ready-made connectors (Microsoft 365, SharePoint, SQL Server, Oracle, SAP and more). An admin sets up each connection once; builders only see connections that exist. New connectors arrive with the subscription.", "P"],
+    ["As a preparer, where do I see my work?", "In the Outstanding Tray: everything waiting on the user or their group, with reminders. Tasks from Slack or Teams can appear there too once connected.", "D"],
+  ]);
+
+  qa("Look, feel and mobile", "Branding, presentation and mobile access", [
+    ["Can we change the look and feel?", "Yes. Company admins change logo, colours and theme themselves. Dashboards and screens can be arranged per department.", "P"],
+    ["Can we have our own front end?", "Yes. Lira exposes its full API, so Appinventiv can build a PwC presentation layer once, with as many templates as needed, while the data, intelligence and workflow stay in Lira.", "P"],
+    ["Our partners travel. Does it run on mobile?", "Yes, as an optional thin mobile app on Lira’s APIs: tray, case view, approve or send back, notifications. About 10 to 15 working days to build during configuration. Priced as an optional item.", "X"],
+  ], 11.5);
+
+  qa("Environments", "Development, staging and production", [
+    ["We have development, UAT and production. How do changes move to production?", "As a signed, versioned package of configuration (workflows, agents, templates, rules), promoted only after testing and a named approval. No code is deployed.", "X"],
+    ["Is one environment cheaper than three?", "One is cheaper, but three don’t cost three times as much: Development and staging are much smaller than production. Your email asks for three, and every option is priced that way.", "P"],
+    ["Do testers and developers need licences like production users?", "No. Non-production environments are priced as their own lines, not per person.", "P"],
+    ["What stops an accidental deployment?", "Maker-checker: a release needs approval by a named person, after the sandbox scenarios pass (shown in the new demo).", "D"],
+  ], 11.5);
+
+  qa("AI learning and control", "If the AI is taught something wrong", [
+    ["If we teach the AI something wrong, can we go back?", "Yes. Lira doesn’t retrain the model on PwC’s data: what it “learns” is configuration (playbooks, prompts, templates, rules, knowledge sources), and every change is a version. Rolling back to the earlier version restores exactly what it did before.", "D"],
+    ["Does the AI model keep what we feed it?", "No. Information stays in the application layer; the model does not store or learn from PwC data. Knowledge documents can be removed or replaced at any time.", "P"],
+    ["How do we stop a junior’s mistake reaching production?", "Maker-checker: one person changes, another approves, after tests in the sandbox. Guardrails also apply at all times: tone, no abusive or rude language, permitted actions only.", "D"],
+    ["Can personal information be hidden from some people?", "Yes. A workflow can mask personal data so internal reviewers see a processed letter without the personal details; each role sees only what its access allows.", "P"],
+  ], 11.5);
+
+  qa("Architecture and hosting", "Where Lira runs, who maintains it and how it stays available", [
+    ["Is Lira a platform as a service?", "It can be: Appinventiv-hosted (PaaS), Appinventiv-hosted with data in PwC’s Azure, or hosted by PwC. All three are in section 04.", "P"],
+    ["If you host and our data is in our Azure, where does processing happen?", "In Appinventiv’s dedicated environment in Singapore, in memory. PwC’s data stays in its tenant and is reached over Private Link (option 2).", "X"],
+    ["If we host, who maintains it, and do we get new features?", "Appinventiv supports it under the yearly maintenance; every release and connector is included, and PwC chooses when to install it.", "X"],
+    ["What about HA and BCP? Does a standby need another licence?", "Production spans three availability zones in Singapore; DR is PwC’s choice of standby site. No second per-user licence; standby is its own line.", "P"],
+    ["Can you integrate more external solutions as we scale?", "Yes. Lira is built on microservices that scale horizontally and vertically; new integrations are configuration, and a rare connector can be built and published for PwC.", "P"],
+  ], 11.5);
+
+  // ======================= 09 NEXT STEPS =======================
+  section("09 Next steps");
+  {
+    const s = content("09  Next steps", "Next steps: a decision from PwC, then discovery starts. No further demo sessions are needed");
     const steps = [
-      ["Now", "Review this proposal", "Functional answers are in section 03; architecture, security and sizing for 600 users are in section 04."],
-      ["Decision", "Choose the model", "PwC-hosted or SaaS, the pilot department and the DMS target (Nextcloud or SharePoint)."],
+      ["Now", "Review this proposal", "The new demo is in section 03, the three hosting options in section 04, three-year costs in section 07 and your questions in section 08."],
+      ["Decision", "Choose the option", "Hosting option 1, 2 or 3, optional items (mobile app, extra agents) and the pilot department."],
       ["Contract", "Sign discovery and build", "Statement of work for discovery, with build, migration and rollout priced as options to confirm at its end."],
       ["Discovery: [ ] weeks", "Configure and confirm", "Everything labelled platform capability or proposed approach is configured or resolved, then build and pilot begin."],
     ];
@@ -1929,7 +2407,7 @@ async function build() {
       s.addText(steps[i][2], { x: x + 0.25, y: 3.3, w: 2.45, h: 2.0, fontSize: 12.5, color: dark ? WHITE : GREY, margin: 0, valign: "top", isTextBox: true });
       if (i < 3) s.addImage({ data: await icon("LuChevronRight", HEX.blue), x: x + 2.92, y: 3.5, w: 0.15, h: 0.3 });
     }
-    s.addText([{ text: "Decisions needed from PwC: ", options: { bold: true, color: INK } }, { text: "hosting model, pilot department, SSO provider, DMS target (Nextcloud or SharePoint), and owners for the discovery workshops.", options: { color: GREY } }],
+    s.addText([{ text: "Decisions needed from PwC: ", options: { bold: true, color: INK } }, { text: "hosting option, optional items, pilot department, disaster-recovery choice, and owners for the discovery workshops. We will send the security clearance pack for the chosen option.", options: { color: GREY } }],
       { x: MX, y: 5.8, w: CW, h: 0.6, fontSize: 13, margin: 0, valign: "middle", isTextBox: true });
   }
 
@@ -1947,6 +2425,25 @@ async function build() {
   // ======================= APPENDIX (internal build only) =======================
   if (INTERNAL) {
     section("Appendix");
+    {
+      const s = content("Appendix  ·  Internal only, not for PwC", "What else PwC will want from us, beyond the questions they asked");
+      const rows = [
+        ["Area", "What PwC is likely to ask or need", "Why we think so"],
+        ["Security clearance pack", "Architecture and data-flow per option, data residency statement, controls matrix, pen-test summary, DPA, subprocessors, PIM/support-access procedure", "Their IT lead said nothing starts without security clearance"],
+        ["Certifications", "SOC 2 / ISO 27001 status: certified, or controls mapped only. Hosting provider certificates", "Standard vendor due diligence; our document only maps controls"],
+        ["Scoring", "Like-for-like answers vendor by vendor: they will ask every vendor the same questions", "They said this is their scoring metric"],
+        ["Azure fit", "Entra ID SSO, Private Link, PwC keys (CMK), Defender, Sentinel, Intune for mobile; GPU quota in Southeast Asia", "PwC runs on Azure and wants data in its own tenant"],
+        ["Cost of environments", "Delta between one environment and three; infra cost of option 3 on their Azure bill", "They asked whether one environment is cheaper; UAT is sized smaller"],
+        ["Licensing basis", "What exactly is licensed (users, environments, standby), and what happens as users grow beyond 600", "Questions on UAT licences and HA licences"],
+        ["Upgrades when self-hosted", "Release calendar, support window (N/N-1), breaking-change policy, who installs and under whose change control", "Question on 1 January vs 4 April features"],
+        ["AI behaviour", "Model card, accuracy measurement, no training on their data, prompt and output logging, retention, PII masking", "Questions on teaching the AI wrong things and unlearning"],
+        ["Exit", "Data export format, configuration export, escrow for option 3, deletion certificate", "Ownership questions on option 3 (\u201cI take your Lira\u201d)"],
+        ["SLAs", "Response and resolution times per priority, availability commitment, service credits", "They asked for maintenance and support in commercials"],
+        ["Mobile app", "Platforms, MDM/Intune, offline behaviour, push notifications, security review", "Partners on the move; listed as optional"],
+        ["Second video", "The user said two new videos; only one arrived in this session", "Add the second demo if it covers other changes"],
+      ];
+      table(s, rows, MX, 1.5, CW, [2.0, 6.33, 3.8], { fs: 9.5, rowH: 0.36 });
+    }
     const tag = (k) => k ? { text: LEVELS[k].long, options: { color: k === "X" ? "B98900" : (k === "P" ? BLUE : GREEN), bold: true } } : { text: "Note", options: { color: RED, bold: true } };
     const rows = REVIEW.map((r) => [String(r.slide), tag(r.k), r.note]);
     const per = 17;
